@@ -1,0 +1,76 @@
+@layer harpy-style {
+  /* Every part that is a button by nature. One rendered as another component keeps the look of that one. */
+  :where(
+    [data-ui="button"], [data-ui="layout-back"], button:not([data-ui], [data-scope]),
+    [data-part="trigger"]:is([data-scope="dialog"], [data-scope="drawer"], [data-scope="popover"], [data-scope="menu"], [data-scope="tooltip"], [data-scope="clipboard"], [data-scope="file-upload"], [data-scope="collapsible"], [data-scope="color-picker"]):not([data-ui]),
+    [data-part="close-trigger"]:not([data-ui]), [data-part="action-trigger"]:not([data-ui]),
+    [data-scope="editable"]:is([data-part="edit-trigger"], [data-part="submit-trigger"], [data-part="cancel-trigger"]):not([data-ui]),
+    [data-part="clear-trigger"][data-scope="file-upload"]:not([data-ui]),
+    :is([data-part="prev-trigger"], [data-part="next-trigger"], [data-part="first-trigger"], [data-part="last-trigger"], [data-part="autoplay-trigger"], [data-part$="crement-trigger"], [data-part="eye-dropper-trigger"], [data-part="format-trigger"], [data-part="preset-trigger"], [data-part="view-trigger"]):not([data-ui]),
+    [data-scope="toggle"][data-part="root"]:not([data-ui])
+  ) {
+    --button: var(--ui-fill); --button-hover: var(--ui-fill-hover); --button-text: var(--ui-text);
+    display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .5em;
+    width: fit-content; min-width: 0; min-height: var(--ui-control); padding: 0 1rem; border: 0; border-radius: var(--ui-radius);
+    background: var(--button); color: var(--button-text); font-weight: 500; line-height: 1.25; text-align: center; text-decoration: none; white-space: nowrap;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--ui-speed), color var(--ui-speed);
+
+    &:hover, &[data-state="open"]:not([data-scope="collapsible"]) { background: var(--button-hover); text-decoration: none; }
+    &:active { background: color-mix(in oklab, var(--button-hover), var(--button-text) 8%); }
+    &:is(:disabled, [aria-disabled="true"], [data-disabled]) { background: var(--ui-fill); color: var(--ui-text-muted); opacity: .7; cursor: not-allowed; }
+    &:is([aria-pressed="true"], [data-state="on"]) { --button: var(--ui-selected); --button-hover: var(--ui-selected); --button-text: var(--ui-link); }
+
+    &[data-tone]:where(:not([data-tone="neutral"])) { --button: var(--tone-soft); --button-hover: color-mix(in oklab, var(--tone-soft), var(--tone) 14%); --button-text: var(--tone-text); }
+    &[data-variant="primary"] {
+      --button: var(--ui-accent); --button-hover: var(--ui-accent-hover); --button-text: var(--ui-on-accent);
+      &[data-tone]:not([data-tone="neutral"], [data-tone="accent"]) { --button: var(--tone); --button-hover: color-mix(in oklab, var(--tone), var(--ui-text) 16%); --button-text: var(--on-tone); }
+    }
+    &[data-variant="quiet"], &:empty:not([data-variant], [data-part$="crement-trigger"], [data-part="root"], button:not([data-scope])) {
+      --button: transparent; --button-hover: var(--ui-hover);
+      &:disabled { background: none; }
+    }
+    &[data-variant="link"] {
+      --button: transparent; --button-hover: transparent; --button-text: var(--ui-link);
+      min-height: 0; padding: .1rem .25rem; margin-inline: -.25rem; border-radius: var(--ui-radius-small);
+      &[data-tone="danger"] { --button-text: var(--ui-danger-text); }
+      &:hover { text-decoration: underline; text-underline-offset: .2em; }
+      &:disabled { background: none; text-decoration: none; }
+    }
+
+    &[data-size="small"] { min-height: var(--ui-control-small); padding: 0 .75rem; font-size: var(--ui-size-small); }
+    &[data-size="large"] { min-height: var(--ui-control-large); padding: 0 1.15rem; }
+    /* Only an icon */
+    &:empty { width: var(--ui-control); padding: 0; &[data-size="small"] { width: var(--ui-control-small); } &[data-size="large"] { width: var(--ui-control-large); } }
+
+    &[data-busy] {
+      pointer-events: none;
+      &::before { content: ""; width: 1em; height: 1em; border: 2px solid; border-right-color: transparent; border-radius: 50%; background: none; mask: none; animation: harpy-turn .8s linear infinite; }
+    }
+  }
+
+  /* Things that close stay in the corner if they only show an icon. */
+  [data-part="content"]:is([data-scope="dialog"], [data-scope="drawer"], [data-scope="popover"]) > [data-part="close-trigger"]:empty { position: absolute; top: .75rem; right: .75rem; }
+
+  [data-scope="toggle-group"][data-part="root"] {
+    display: inline-flex; flex-wrap: wrap; width: fit-content; gap: 2px; padding: 3px; border-radius: calc(var(--ui-radius) + 3px); background: var(--ui-fill);
+    &[data-orientation="vertical"] { flex-direction: column; }
+    /* Apart from each other, for filters */
+    &[data-variant="chips"] { gap: .5rem; padding: 0; background: none; }
+  }
+  [data-scope="toggle-group"][data-part="item"] {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: calc(var(--ui-control) - 6px); padding: 0 .85rem;
+    border: 0; border-radius: var(--ui-radius); background: none; color: var(--ui-text-muted); font-weight: 500; white-space: nowrap; cursor: pointer;
+    transition: background-color var(--ui-speed), color var(--ui-speed);
+    &:hover { color: var(--ui-text); }
+    &[data-state="on"] { background: light-dark(var(--ui-card), #4b5354); color: var(--ui-text); box-shadow: var(--ui-shadow-card); }
+    &[data-disabled] { opacity: .5; cursor: not-allowed; }
+    [data-tone] > &[data-state="on"] { background: var(--tone); color: var(--on-tone); }
+    [data-variant="chips"] > & {
+      min-height: var(--ui-control); border-radius: var(--ui-radius-pill); background: var(--ui-card); color: var(--ui-text);
+      &:hover { box-shadow: var(--ui-shadow-hover); }
+      &[data-state="on"] { box-shadow: none; }
+      :not([data-tone]) > &[data-state="on"] { background: var(--ui-selected); }
+    }
+  }
+}

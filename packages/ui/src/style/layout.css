@@ -1,0 +1,53 @@
+/* The frame of an app, and of a page in it that has details of its own. */
+@layer harpy-style {
+  [data-ui="layout"] {
+    --sidebar: 19rem; --aside: minmax(18rem, 25rem);
+    display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100dvh; align-items: start;
+    &:has(> [data-ui="layout-aside"]) { grid-template-columns: var(--sidebar) minmax(0, 1fr) var(--aside); }
+    &:not(:has(> [data-ui="layout-sidebar"])) { grid-template-columns: minmax(0, 1fr); &:has(> [data-ui="layout-aside"]) { grid-template-columns: minmax(0, 1fr) var(--aside); } }
+  }
+  [data-ui="layout-sidebar"] { position: sticky; top: 0; max-height: 100dvh; overflow: auto; padding: 1.25rem .75rem; }
+  [data-ui="layout-main"] { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; padding: 1.25rem; }
+  [data-ui="layout-aside"] { position: sticky; top: 0; max-height: 100dvh; overflow: auto; padding: 1.25rem 1.25rem 1.25rem 0; }
+  [data-ui="layout-back"] { display: none; margin-bottom: 1rem; }
+
+  /* A page: the space around it comes from the content it is in. */
+  [data-ui="layout-main"] [data-ui="layout"]:not(:has(> [data-ui="layout-sidebar"])) {
+    gap: 1.25rem; min-height: 0;
+    & > [data-ui="layout-main"] { padding: 0; }
+    /* It scrolls up to the edge of the window, and shadows in it are not cut off. */
+    & > [data-ui="layout-aside"] { margin: -1.25rem; padding: 1.25rem; }
+  }
+
+  @media (width < 75rem) {
+    [data-ui="layout"] { --sidebar: 14rem; }
+    [data-ui="layout"]:has(> [data-ui="layout-sidebar"]) {
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      & > [data-ui="layout-aside"] { grid-column: 2; position: static; max-height: none; padding: 0 1.25rem 1.25rem; }
+    }
+  }
+  @media (width < 64rem) {
+    [data-ui="layout-main"] [data-ui="layout"]:not(:has(> [data-ui="layout-sidebar"])) {
+      display: flex; flex-direction: column; align-items: stretch;
+      & > [data-ui="layout-aside"] { position: static; max-height: none; margin: 0; padding: 0; }
+    }
+  }
+  @media (width < 48rem) {
+    [data-ui="layout"][data-ui] { display: flex; flex-direction: column; align-items: stretch; }
+    [data-ui="layout-sidebar"] { position: static; max-height: none; padding-bottom: 0; }
+    [data-ui="layout-main"] { padding: 1rem; }
+    [data-ui="layout"] > [data-ui="layout-aside"][data-ui] { position: static; max-height: none; padding: 0 1rem 1rem; }
+  }
+
+  /* Details that open and close cover everything else once there is no room beside the content. */
+  @media (width < 64rem) {
+    [data-ui="layout-aside"][data-state="closed"] { display: none; }
+    [data-ui="layout"] > [data-ui="layout-aside"][data-ui][data-state="open"] {
+      visibility: visible; position: fixed; inset: 0; z-index: 1; max-height: none; margin: 0; padding: 1rem; background: var(--ui-background); overscroll-behavior: contain;
+      & [data-ui="layout-back"] { display: inline-flex; }
+    }
+    /* What they cover keeps its place, but nobody can reach it. */
+    [data-ui="layout"]:has([data-ui="layout-aside"][data-state="open"]) > * { visibility: hidden; }
+    :root:has([data-ui="layout-aside"][data-state="open"]) { overflow: hidden; }
+  }
+}

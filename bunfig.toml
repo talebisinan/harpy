@@ -1,0 +1,3 @@
+[test]
+# The tests of new apps run in those apps.
+pathIgnorePatterns = ["packages/create-harpy/template/**"]

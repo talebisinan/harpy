@@ -1,0 +1,15 @@
+@layer harpy-style {
+  [data-part="content"]:is([data-scope="select"], [data-scope="combobox"], [data-scope="menu"], [data-scope="popover"], [data-scope="hover-card"], [data-scope="tooltip"], [data-scope="date-picker"], [data-scope="color-picker"], [data-scope="dialog"], [data-scope="navigation-menu"]), [data-scope="toast"][data-part="root"] {
+    &[data-state="open"] { animation: harpy-appear var(--ui-speed) ease-out; }
+    &[data-state="closed"] { animation: harpy-appear calc(var(--ui-speed) * .7) ease-in reverse; }
+  }
+  [data-part="backdrop"] { &[data-state="open"] { animation: harpy-fade var(--ui-speed) ease-out; } &[data-state="closed"] { animation: harpy-fade var(--ui-speed) ease-in reverse; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+}
+@keyframes harpy-appear { from { opacity: 0; scale: .97; } }
+@keyframes harpy-fade { from { opacity: 0; } }
+@keyframes harpy-turn { to { rotate: 1turn; } }
+@keyframes harpy-beat { 50% { opacity: .4; } }
+@keyframes harpy-pass { from { translate: -100%; } to { translate: 300%; } }

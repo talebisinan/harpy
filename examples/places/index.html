@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>harpy: one view, three places</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 72rem; margin: 2rem auto; padding: 0 1rem; }
+      main { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2rem; }
+      [data-harpy-waiting] { cursor: progress; }
+      [data-harpy-offline] { opacity: 0.5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article><h1>Page</h1><div id="page"></div></article>
+      <article><h1>Background</h1><div id="background"></div></article>
+      <article><h1>Server</h1><div id="server"></div></article>
+      <article><h1>Shared tasks</h1><div id="task-form"></div><div id="tasks"></div></article>
+    </main>
+    <script type="module" src="/harpy/page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "harpy-workspace",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "bun test packages",
+    "test:browser": "bun test test/browser",
+    "create": "bun packages/create-harpy/src/main.ts",
+    "example": "bun examples/places/serve.ts",
+    "example:agents": "bun examples/agents/serve.ts",
+    "example:accounts": "bun examples/accounts/serve.ts",
+    "example:live": "bun examples/live/serve.ts",
+    "example:programs": "bun examples/programs/serve.ts",
+    "example:routes": "bun examples/routes/serve.ts",
+    "example:orders": "bun examples/orders/serve.ts",
+    "example:ui": "bun examples/ui/build.ts examples/ui/demo.html",
+    "showcase": "bun packages/ui/showcase/build.ts"
+  },
+  "devDependencies": {
+    "@harpy/bridge": "workspace:*",
+    "@harpy/bun": "workspace:*",
+    "@harpy/debug": "workspace:*",
+    "@harpy/dom": "workspace:*",
+    "@harpy/harpy": "workspace:*",
+    "@harpy/jsx": "workspace:*",
+    "@harpy/protocol": "workspace:*",
+    "@harpy/reactive": "workspace:*",
+    "@harpy/ui": "workspace:*",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/bun": "^1.5.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "valibot": "^1.6.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+examples/ui/demo.html
+packages/ui/showcase/index.html
+packages/harpy/README.md
+packages/harpy/docs/

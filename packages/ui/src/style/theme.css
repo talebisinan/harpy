@@ -1,0 +1,89 @@
+@layer harpy-style {
+  :root {
+    /* Follows the system. `color-scheme: light` or `dark` on any element decides for what is in it. */
+    color-scheme: light dark;
+
+    /* Surfaces, from the back to the front */
+    --ui-background: light-dark(#e7e8e5, #151718);
+    --ui-panel: light-dark(#f6f6f4, #1e2122);
+    --ui-card: light-dark(#ffffff, #282c2d);
+    --ui-popup: light-dark(#ffffff, #2f3435);
+    /* Something quiet on any of them: a button, a track, an entry under the pointer. These let the surface shine through. */
+    --ui-fill: light-dark(rgb(40 54 38 / .09), rgb(236 246 244 / .12));
+    --ui-fill-hover: light-dark(rgb(40 54 38 / .15), rgb(236 246 244 / .18));
+    --ui-hover: light-dark(rgb(37 48 56 / .06), rgb(255 255 255 / .07));
+    --ui-line: light-dark(rgb(37 48 56 / .13), rgb(255 255 255 / .14));
+    /* The edge of what can be filled in. It has to be seen, so it is stronger. */
+    --ui-control-line: light-dark(#83898a, #828a8b);
+
+    /* Text */
+    --ui-text: light-dark(#25282b, #eceeec);
+    --ui-text-muted: light-dark(#54595d, #a9b0af);
+    --ui-link: light-dark(color-mix(in oklab, var(--ui-accent), #000 24%), color-mix(in oklab, var(--ui-accent), #fff 30%));
+
+    /* What matters most, and what is chosen */
+    --ui-accent: light-dark(#2b62a6, #8bb8ec);
+    --ui-accent-hover: light-dark(color-mix(in oklab, var(--ui-accent), #000 14%), color-mix(in oklab, var(--ui-accent), #fff 18%));
+    --ui-on-accent: light-dark(#ffffff, #10233a);
+    --ui-selected: light-dark(color-mix(in oklab, var(--ui-accent) 16%, #ffffff), color-mix(in oklab, var(--ui-accent) 24%, #1e2122));
+
+    /* Meanings: a strong color with the text on it, and a soft one with its text */
+    --ui-success: light-dark(#2c7355, #7fcfaa);
+    --ui-on-success: light-dark(#ffffff, #0c2a1d);
+    --ui-success-soft: light-dark(#d9eae0, #203c30);
+    --ui-success-text: light-dark(#1d5a41, #a3e0c4);
+    --ui-warning: light-dark(#f3c04a, #f3c04a);
+    --ui-on-warning: light-dark(#3b2b05, #3b2b05);
+    --ui-warning-soft: light-dark(#f8eed2, #3d3316);
+    --ui-warning-text: light-dark(#6b4c05, #f4d27f);
+    --ui-danger: light-dark(#b23a1c, #f0a48a);
+    --ui-on-danger: light-dark(#ffffff, #451503);
+    --ui-danger-soft: light-dark(#f8dcd2, #4b271b);
+    --ui-danger-text: light-dark(#8c2a11, #f7c0ad);
+    --ui-meter: light-dark(#7c8d88, #93a19c);
+
+    /* Shape */
+    --ui-radius: 8px;
+    --ui-radius-small: calc(var(--ui-radius) * .75);
+    --ui-radius-card: calc(var(--ui-radius) * 1.5);
+    --ui-radius-panel: calc(var(--ui-radius) * 1.75);
+    --ui-radius-pill: 999px;
+    --ui-shadow-card: 0 1px 2px light-dark(rgb(37 40 43 / .08), rgb(0 0 0 / .3));
+    --ui-shadow-hover: 0 3px 12px light-dark(rgb(37 48 56 / .15), rgb(0 0 0 / .4));
+    --ui-shadow-panel: 0 6px 20px light-dark(rgb(37 48 56 / .1), rgb(0 0 0 / .35));
+    --ui-shadow-popup: 0 0 0 1px var(--ui-line), 0 10px 32px light-dark(rgb(37 48 56 / .2), rgb(0 0 0 / .5));
+    --ui-veil: light-dark(rgb(28 36 40 / .42), rgb(0 0 0 / .6));
+
+    /* Size. Heights of controls: small, medium, large */
+    --ui-control-small: 1.75rem;
+    --ui-control: 2.25rem;
+    --ui-control-large: 2.625rem;
+
+    /* Letters */
+    --ui-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --ui-font-title: var(--ui-font);
+    --ui-font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --ui-size-small: .8125rem;
+    --ui-size: .875rem;
+    --ui-size-large: 1rem;
+    --ui-size-huge: 1.25rem;
+
+    --ui-speed: .15s;
+  }
+
+  /* On a phone, fingers need larger controls, and iOS zooms into fields with letters below 16px. */
+  @media (pointer: coarse) {
+    :root { --ui-control-small: 2.25rem; --ui-control: 2.75rem; --ui-control-large: 3rem; }
+  }
+
+  /*
+   * A meaning. These four variables are all it takes to add one: [data-tone="partial"] { --tone: … }
+   */
+  :root, [data-tone="neutral"] {
+    --tone: var(--ui-text); --on-tone: var(--ui-panel); --tone-soft: var(--ui-fill); --tone-text: var(--ui-text);
+  }
+  [data-tone="accent"] { --tone: var(--ui-accent); --on-tone: var(--ui-on-accent); --tone-soft: var(--ui-selected); --tone-text: var(--ui-link); }
+  [data-tone="success"] { --tone: var(--ui-success); --on-tone: var(--ui-on-success); --tone-soft: var(--ui-success-soft); --tone-text: var(--ui-success-text); }
+  [data-tone="warning"] { --tone: var(--ui-warning); --on-tone: var(--ui-on-warning); --tone-soft: var(--ui-warning-soft); --tone-text: var(--ui-warning-text); }
+  [data-tone="danger"] { --tone: var(--ui-danger); --on-tone: var(--ui-on-danger); --tone-soft: var(--ui-danger-soft); --tone-text: var(--ui-danger-text); }
+}

@@ -1,0 +1,18 @@
+/*
+ * The default look of @harpy/ui. It is optional: without it, components only work.
+ * It is in a layer, so any rule of the app wins, whatever its selector.
+ * To make it your own, set the variables in style/theme.css.
+ */
+@layer harpy, harpy-style;
+@import "./style/theme.css";
+@import "./style/icons.css";
+@import "./style/page.css";
+@import "./style/elements.css";
+@import "./style/layout.css";
+@import "./style/buttons.css";
+@import "./style/fields.css";
+@import "./style/choices.css";
+@import "./style/popups.css";
+@import "./style/views.css";
+@import "./style/pickers.css";
+@import "./style/motion.css";

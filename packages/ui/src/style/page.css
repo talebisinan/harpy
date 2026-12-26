@@ -1,0 +1,65 @@
+/* Text and plain HTML. Everything here has no weight, so components need not undo it. */
+@layer harpy-style {
+  *, ::before, ::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ui-background); color: var(--ui-text);
+    font: 400 var(--ui-size) / 1.5 var(--ui-font); -webkit-font-smoothing: antialiased; text-wrap: pretty;
+  }
+  :where(button, input, select, textarea) { font: inherit; letter-spacing: inherit; color: inherit; }
+  :where(h1, h2, h3, h4) { margin: 0; font-family: var(--ui-font-title); font-weight: 600; text-wrap: balance; }
+  :where(h1) { font-size: 1.375rem; line-height: 1.36; letter-spacing: -.01em; }
+  :where(h2) { font-size: 1.125rem; line-height: 1.44; letter-spacing: -.01em; }
+  :where(h3) { font-size: 1rem; line-height: 1.5; }
+  :where(h4) { font-size: var(--ui-size); line-height: 1.5; }
+  :where(p, figure, blockquote, dl, dd) { margin: 0; }
+  :where(p + p) { margin-top: .75em; }
+  :where(small) { font-size: var(--ui-size-small); color: var(--ui-text-muted); }
+  :where(a) { color: var(--ui-link); font-weight: 500; text-decoration: none; border-radius: 3px; }
+  :where(a:hover) { text-decoration: underline; text-underline-offset: .2em; }
+  :where(img, svg, video) { max-width: 100%; }
+  :where(hr) { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--ui-line); }
+  :where(code, kbd, pre, samp) { font-family: var(--ui-font-code); font-size: .92em; }
+  :where(:not(pre) > code, kbd) { padding: .1em .35em; border-radius: 4px; background: var(--ui-hover); }
+  :where(kbd) { box-shadow: inset 0 0 0 1px var(--ui-line); }
+  :where(pre) { margin: 0; padding: 1rem; overflow: auto; border-radius: var(--ui-radius-card); background: var(--ui-hover); line-height: 1.55; }
+
+  :where(summary) { width: fit-content; border-radius: 3px; color: var(--ui-link); font-weight: 500; cursor: pointer; }
+  :where(details[open] > summary) { margin-bottom: .75rem; }
+
+  :where(table:not([data-scope])) { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  :where(table:not([data-scope])) :where(th, td) { padding: .55rem .75rem; border-bottom: 1px solid var(--ui-line); text-align: start; vertical-align: top; }
+  :where(table:not([data-scope])) :where(thead th) { color: var(--ui-text-muted); font-size: var(--ui-size-small); font-weight: 500; }
+  :where(table:not([data-scope]) tr:last-child) :where(td) { border-bottom: 0; }
+
+  :focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+
+  /* An icon has the color of the text around it. It is drawn where the attribute is, or where an indicator is empty. */
+  [data-icon]::before,
+  [data-part$="indicator"]:is([data-scope="checkbox"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"], [data-scope="menu"], [data-scope="tree-view"], [data-scope="accordion"], [data-scope="collapsible"], [data-scope="popover"], [data-scope="color-picker"]):empty::before,
+  [data-part="node-checkbox"]:empty::before, [data-part="close-trigger"]:empty::before, [data-part="item-delete-trigger"]:empty::before,
+  [data-part="trigger"]:is([data-scope="combobox"], [data-scope="date-picker"]):empty::before,
+  [data-part="visibility-trigger"]:empty::before, [data-part$="crement-trigger"]:empty::before, [data-part="clear-trigger"]:empty::before,
+  [data-part="prev-trigger"]:empty::before, [data-part="next-trigger"]:empty::before, [data-part="trigger-item"]::after,
+  [data-scope="rating-group"][data-part="item"]:empty::before {
+    content: ""; flex: none; display: inline-block; width: 1.15em; height: 1.15em; background: currentcolor;
+    mask: var(--ui-icon) center / contain no-repeat;
+  }
+  @media (forced-colors: active) {
+    [data-icon]::before, [data-part]:empty::before, [data-part="trigger-item"]::after { background: CanvasText; forced-color-adjust: none; }
+  }
+
+  /* The names of the icons are in icons.css. An indicator has one by itself. */
+  :is([data-part="indicator"], [data-part="item-indicator"], [data-part="swatch-indicator"], [data-part="node-checkbox"]):not([data-icon]) { --ui-icon: var(--ui-icon-check); }
+  [data-part$="indicator"]:is([data-scope="accordion"], [data-scope="collapsible"], [data-scope="popover"]):not([data-icon]),
+  [data-part="indicator"]:is([data-scope="select"], [data-scope="menu"]):not([data-icon]),
+  [data-scope="combobox"][data-part="trigger"]:not([data-icon]) { --ui-icon: var(--ui-icon-chevron-down); }
+  :is([data-part="branch-indicator"], [data-part="next-trigger"], [data-part="trigger-item"]):not([data-icon]) { --ui-icon: var(--ui-icon-chevron-right); }
+  [data-part="prev-trigger"]:not([data-icon]) { --ui-icon: var(--ui-icon-chevron-left); }
+  :is([data-part="close-trigger"], [data-part="item-delete-trigger"], [data-part="clear-trigger"]):not([data-icon]) { --ui-icon: var(--ui-icon-close); }
+  [data-scope="date-picker"][data-part="trigger"]:not([data-icon]) { --ui-icon: var(--ui-icon-calendar); }
+  [data-part="visibility-trigger"]:not([data-icon]) { --ui-icon: var(--ui-icon-eye); &[data-state="visible"] { --ui-icon: var(--ui-icon-eye-off); } }
+  [data-part="increment-trigger"]:not([data-icon]) { --ui-icon: var(--ui-icon-plus); }
+  [data-part="decrement-trigger"]:not([data-icon]) { --ui-icon: var(--ui-icon-minus); }
+  [data-scope="rating-group"][data-part="item"]:not([data-icon]) { --ui-icon: var(--ui-icon-star-filled); }
+  [data-state="indeterminate"]:is([data-part="indicator"], [data-part="node-checkbox"]):not([data-icon]) { --ui-icon: var(--ui-icon-minus); }
+}

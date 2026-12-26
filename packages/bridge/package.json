@@ -1,0 +1,14 @@
+{
+  "name": "@harpy/bridge",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./host": "./src/host-entry.ts", "./functions": "./src/functions.ts", "./page": "./src/page.ts", "./development": "./src/development.ts", "./keep-states": "./src/keep-states.ts" },
+  "dependencies": {
+    "@harpy/dom": "workspace:*",
+    "@harpy/jsx": "workspace:*",
+    "@harpy/protocol": "workspace:*",
+    "@harpy/reactive": "workspace:*"
+  }
+}

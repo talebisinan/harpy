@@ -1,0 +1,20 @@
+{
+  "name": "@harpy/bun",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "bin": { "harpy": "./src/main.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@harpy/bridge": "workspace:*",
+    "@harpy/debug": "workspace:*",
+    "@harpy/protocol": "workspace:*",
+    "@harpy/reactive": "workspace:*",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "oxc-parser": "^0.164.0"
+  }
+}

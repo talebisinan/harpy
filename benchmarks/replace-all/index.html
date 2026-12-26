@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Replacing all data</title>
+<style>
+  body { margin: 0; font: 13px/20px system-ui }
+  p { height: 30px; margin: 0 }
+  .row { display: grid; grid-template-columns: 90px 2fr 1fr 1fr 80px 80px 80px 1fr 60px; height: 24px; border-bottom: 1px solid #ddd }
+  tr.row { display: table-row }
+  table { width: 100%; table-layout: fixed; border-spacing: 0 }
+  td { padding: 0 }
+  .row > * { overflow: hidden; white-space: nowrap }
+  .up { color: green }
+  .down { color: #b00 }
+</style>
+<div id="app"></div>
+<script type="module" src="/harpy/page.js"></script>

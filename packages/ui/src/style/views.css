@@ -1,0 +1,91 @@
+@layer harpy-style {
+  [data-scope="tabs"] {
+    &[data-part="root"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; &[data-orientation="vertical"] { grid-template-columns: max-content minmax(0, 1fr); } }
+    &[data-part="list"] { position: relative; display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 -1px var(--ui-line); &[data-orientation="vertical"] { flex-direction: column; gap: 0; box-shadow: inset -1px 0 var(--ui-line); } }
+    &[data-part="trigger"] {
+      min-height: 2.5rem; padding: 0; border: 0; background: none; color: var(--ui-text-muted); font-weight: 500; white-space: nowrap; cursor: pointer; outline-offset: -2px;
+      &[data-orientation="vertical"] { padding-right: 1rem; text-align: start; }
+      &:hover { color: var(--ui-text); }
+      &[data-selected] { color: var(--ui-text); }
+      &[data-disabled] { opacity: .5; cursor: not-allowed; }
+      /* A list without an Indicator marks the open tab by itself. */
+      [data-part="list"]:not(:has([data-part="indicator"])) > &[data-selected] { box-shadow: inset 0 -2px var(--ui-accent); }
+    }
+    &[data-part="indicator"] { width: var(--width); height: 2px; bottom: 0; background: var(--ui-accent); &[data-orientation="vertical"] { width: 2px; height: var(--height); right: 0; bottom: auto; } }
+  }
+
+  [data-scope="accordion"] {
+    &[data-part="item"] { border-bottom: 1px solid var(--ui-line); }
+    &[data-part="item-trigger"] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: none; font-size: var(--ui-size); font-weight: 500; text-align: start; cursor: pointer; &:hover { color: var(--ui-link); } &[data-disabled] { opacity: .5; cursor: not-allowed; } }
+    &[data-part="item-content"] { padding-bottom: .875rem; color: var(--ui-text-muted); }
+  }
+  [data-part$="indicator"]:is([data-scope="accordion"], [data-scope="collapsible"]) { display: inline-flex; color: var(--ui-text-muted); transition: rotate var(--ui-speed); &[data-state="open"] { rotate: 180deg; } }
+  [data-scope="collapsible"][data-part="content"] { padding-top: .75rem; }
+
+  [data-scope="avatar"] {
+    &[data-part="root"] { flex: none; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; overflow: hidden; background: var(--ui-selected); color: var(--ui-link); font-size: var(--ui-size-small); font-weight: 600; &[data-size="small"] { width: 1.5rem; height: 1.5rem; font-size: .6875rem; } &[data-size="large"] { width: 3.5rem; height: 3.5rem; font-size: 1.125rem; } }
+    &[data-part="image"] { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  [data-scope="steps"] {
+    &[data-part="root"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; justify-items: start; }
+    &[data-part="list"] { display: flex; justify-self: stretch; gap: .75rem; }
+    &[data-part="item"] { flex: 1; display: flex; align-items: center; gap: .75rem; min-width: 0; &:last-child { flex: none; } }
+    &[data-part="trigger"] { display: inline-flex; align-items: center; gap: .625rem; padding: 0; border: 0; border-radius: var(--ui-radius); background: none; color: var(--ui-text-muted); font-weight: 500; cursor: pointer; &:is([data-current], [data-complete]) { color: var(--ui-text); } }
+    &[data-part="indicator"] {
+      flex: none; display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--ui-fill); font-size: var(--ui-size-small); font-weight: 600;
+      &[data-current] { background: var(--ui-accent); color: var(--ui-on-accent); }
+      &[data-complete] { background: var(--ui-selected); color: var(--ui-link); }
+    }
+    &[data-part="separator"] { flex: 1; min-width: .75rem; height: 2px; border-radius: 1px; background: var(--ui-line); &[data-complete] { background: var(--ui-accent); } [data-part="item"]:last-child > & { display: none; } }
+  }
+
+  [data-scope="pagination"] {
+    &[data-part="root"] { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+    &:is([data-part="prev-trigger"], [data-part="next-trigger"], [data-part="first-trigger"], [data-part="last-trigger"]) { --button: transparent; --button-hover: var(--ui-hover); padding-inline: .75rem; &:disabled { background: none; } }
+    &[data-part="list"] { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+    &:is([data-part="item"], [data-part="ellipsis"]) { display: inline-grid; place-items: center; min-width: var(--ui-control); min-height: var(--ui-control); padding: 0 .4rem; border: 0; border-radius: var(--ui-radius); background: none; color: var(--ui-text); font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: none; }
+    &[data-part="item"] { cursor: pointer; &:hover { background: var(--ui-hover); } &[data-selected] { background: var(--ui-selected); color: var(--ui-link); } }
+  }
+
+  [data-scope="carousel"] {
+    &[data-part="root"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    &[data-part="item-group"] { border-radius: var(--ui-radius-card); scrollbar-width: none; }
+    &[data-part="control"] { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+    &[data-part="indicator-group"] { display: flex; }
+    &[data-part="indicator"] { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; &::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ui-control-line); } &[data-current]::before { background: var(--ui-accent); } }
+    &[data-part="progress-text"] { color: var(--ui-text-muted); font-size: var(--ui-size-small); font-variant-numeric: tabular-nums; }
+  }
+
+  [data-scope="scroll-area"] {
+    &[data-part="root"] { position: relative; }
+    &[data-part="scrollbar"] { padding: 2px; opacity: 0; transition: opacity var(--ui-speed); &[data-orientation="vertical"] { width: 10px; } &[data-orientation="horizontal"] { height: 10px; } &:is([data-hover], [data-scrolling]) { opacity: 1; } @media (hover: none) { opacity: 1; } }
+    &[data-part="thumb"] { border-radius: 5px; background: var(--ui-control-line); }
+  }
+  [data-scope="splitter"][data-part="resize-trigger"] {
+    position: relative; min-width: 9px; min-height: 9px; padding: 0; border: 0; background: none; outline: none;
+    &::before { content: ""; position: absolute; inset: 0; margin: auto; border-radius: 2px; background: var(--ui-line); transition: background-color var(--ui-speed); }
+    &[data-orientation="horizontal"]::before { width: 2px; } &[data-orientation="vertical"]::before { height: 2px; }
+    &:is(:hover, :focus-visible, [data-dragging], [data-focus])::before { background: var(--ui-accent); }
+  }
+
+  [data-scope="navigation-menu"] {
+    &[data-part="list"] { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+    &:is([data-part="trigger"], [data-part="link"]) { display: flex; align-items: center; min-height: var(--ui-control); padding: 0 .75rem; border: 0; border-radius: var(--ui-radius); background: none; color: var(--ui-text); font-weight: 500; text-decoration: none; cursor: pointer; &:is(:hover, [data-state="open"], [data-current]) { background: var(--ui-hover); } }
+    &[data-part="content"]:not([hidden]) { display: grid; min-width: 12rem; margin-top: .375rem; padding: .3125rem; border-radius: var(--ui-radius-card); background: var(--ui-popup); color: var(--ui-text); box-shadow: var(--ui-shadow-popup); }
+  }
+
+  [data-scope="tree-view"] {
+    &:is([data-part="branch-control"], [data-part="item"]) {
+      display: flex; align-items: center; gap: .5rem; min-height: 2rem; padding-inline: calc((var(--depth, 1) - 1) * 1.25rem + .5rem) .5rem; border-radius: var(--ui-radius-small); cursor: pointer; outline-offset: -2px;
+      &:hover { background: var(--ui-hover); }
+      &[data-selected] { background: var(--ui-selected); }
+      &[data-disabled] { opacity: .5; cursor: not-allowed; }
+    }
+    /* As far in as the name of a branch, which has an arrow before it */
+    &[data-part="item"] { padding-left: calc((var(--depth, 1) - 1) * 1.25rem + 2.1rem); }
+    &[data-part="branch-indicator"] { display: inline-grid; place-items: center; width: 1.1rem; color: var(--ui-text-muted); transition: rotate var(--ui-speed); &[data-state="open"] { rotate: 90deg; } }
+    &[data-part="branch-content"] { position: relative; }
+    &[data-part="branch-indent-guide"] { position: absolute; inset-block: 0; left: calc((var(--depth, 1) - 1) * 1.25rem + 1rem); width: 1px; background: var(--ui-line); }
+  }
+}

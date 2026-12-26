@@ -1,0 +1,104 @@
+# @harpy/ui
+
+Accessible components for Harpy. Focus, keyboard and screen reader support are built in. They come without any style. Add the default style, change it, or write your own.
+
+## The default style
+
+```ts
+import "@harpy/ui/style.css"; // once, in main.ts or in any file of the app
+```
+
+`serveApp` loads the stylesheets that an app imports, before the page shows. With another bundler, link the file yourself.
+
+- Any CSS rule of yours wins over it, whatever its selector, because all of it is in a `@layer`.
+- To change the look, set variables: `:root { --ui-accent: #0f766e; --ui-on-accent: #fff; --ui-radius: 4px; }`. `src/style/theme.css` has all of them. Never repeat its colors as numbers. Use `var(--ui-text-muted)` and so on.
+- Light or dark follows the system. `color-scheme: dark` on any element decides for everything in it. A color of yours for both is `light-dark(#0f766e, #5eead4)`.
+- `tone` says what something means: `accent`, `success`, `warning`, `danger`. Add one with four variables: `[data-tone="sale"] { --tone: …; --on-tone: …; --tone-soft: …; --tone-text: …; }`.
+- Build pages from the plain elements below (`Layout`, `Nav`, `Card`, `Stack`, `Row`, `Button`, `Badge`) before you write CSS. Plain `<h1>`, `<a>`, `<input>`, `<textarea>`, `<select>` and `<table>` have the style too.
+- Triggers look like buttons. Give them the looks of `Button` as attributes: `<Dialog.Trigger data-variant="primary" data-icon="plus">`.
+- Leave indicators and closing buttons empty, and they show an icon: `<Select.Indicator />`, `<Dialog.CloseTrigger aria-label="Close" />`.
+- An icon of your own: `[data-icon="boat"] { --ui-icon: url("data:image/svg+xml,…"); }`, then `<Icon icon="boat" />` or `<Button icon="boat">`.
+- See everything on one page with `bun run showcase`, and with your theme on top with `bun run showcase my-theme.css`.
+
+## Rules
+
+1. Import parts from `@harpy/ui`. `serveApp` adds the page code for the components you use. Only if you bundle the page yourself, import it in the script that mounts the features: `import "@harpy/ui/page"`, or only what is used, such as `import "@harpy/ui/page/dialog"`.
+2. Every component is a `Root` with parts inside. Leave out parts you do not need and put your own elements between them.
+3. Give any part a `class`, or select it by `[data-scope="tabs"][data-part="trigger"]`. Never select by `id`.
+4. Style states with the attributes listed for each part, such as `[data-state="open"]`, `[data-highlighted]` or `[data-disabled]`. Do not keep state of your own just for styling.
+5. `as` turns a part into another element or into your own component: `<Dialog.Trigger as={Button}>`. The component must pass its props on to one element. To make one element two parts, nest them: `<Tooltip.Trigger as={Dialog.Trigger}>`.
+6. State is optional. `value="a"` is only the start value. Pass a live value and a handler to follow and control it: `value={tab} onValueChange={({ value }) => tab.set(value)}`. The same goes for `open`, `checked` and `pressed`.
+7. Handlers get the details directly, not an event. The page shows a change at once and tells the feature afterwards.
+8. Parts with a surrounding item take its `value` over, so `Accordion.ItemTrigger` needs none.
+9. For an exit animation, style `[data-state="closed"]` with a CSS animation or transition. The part stays until it has ended.
+10. Put space, color and size on `Content`, not on `Positioner`, which only places it.
+11. There is no `Portal`. Parts that open already appear above everything else, so `z-index` is not needed.
+12. `[data-scope]` parts with `hidden` stay hidden even if you set `display`.
+13. Without the default style, drawn controls are invisible until you give them a size: `Checkbox.Control`, `Switch.Control` and `Switch.Thumb`, `RadioGroup.ItemControl`, `Slider.Track`, `Slider.Range` and `Slider.Thumb`, `Progress.Track` and `Progress.Range`, `Splitter.ResizeTrigger`. Show `[data-focus-visible]` on the first four and `:focus-visible` everywhere else.
+14. `DatePicker.Table`, `DatePicker.RangeText` and `Pagination.List` fill themselves, so a server feature does not delay them. Style what they add, such as `[data-scope="date-picker"][data-part="table-cell-trigger"]`. The reference marks those parts.
+
+## Components
+
+- [Accordion](reference/accordion.md): Sections that open and close under their headings.
+- [Avatar](reference/avatar.md): A picture of a person, with a fallback until it has loaded or when it cannot load.
+- [Carousel](reference/carousel.md): Slides that scroll by. The first Item has index 0.
+- [Checkbox](reference/checkbox.md): Turns one choice on or off, or shows a mix with checked="indeterminate".
+- [Clipboard](reference/clipboard.md): Copies a text and says so for a moment.
+- [Collapsible](reference/collapsible.md): One area that opens and closes.
+- [ColorPicker](reference/color-picker.md): A color chosen in an area, with sliders, by typing or from swatches. A Swatch without a value shows the chosen color.
+- [Combobox](reference/combobox.md): A text field that suggests options. It filters them by what was typed unless filter is "none".
+- [DatePicker](reference/date-picker.md): One date, several or a range, typed or chosen from a calendar. Table and RangeText fill themselves. Dates are strings such as "2026-12-24".
+- [Dialog](reference/dialog.md): A window over the page. AlertDialog is the same with a role that asks for an answer.
+- [Drawer](reference/drawer.md): A panel that slides in from an edge and can be swiped away.
+- [Editable](reference/editable.md): Text that turns into a field when it is edited.
+- [Field](reference/field.md): Connects a native input, textarea or select with its label, description and error.
+- [FileUpload](reference/file-upload.md): Files that are dropped or picked. Render one Item per file that onFileChange reports, with the id of the file.
+- [HoverCard](reference/hover-card.md): A preview shown while the pointer rests on a link.
+- [Listbox](reference/listbox.md): Options that are always visible, for choosing one or several.
+- [Menu](reference/menu.md): Commands behind a button, or behind a right click with ContextTrigger. Put a Menu.Root with a TriggerItem inside Content for a submenu.
+- [NavigationMenu](reference/navigation-menu.md): Links of a site, some behind buttons that open a panel. Put all Content into one Viewport to share a panel that changes its size.
+- [NumberInput](reference/number-input.md): A number that can be typed, stepped or dragged. Its value is a string, so that unfinished input survives.
+- [Pagination](reference/pagination.md): Moves through the pages of a long list. List fills itself with an Item per page and an Ellipsis where pages are left out.
+- [PasswordInput](reference/password-input.md): A password with a button that shows it.
+- [PinInput](reference/pin-input.md): A short code with one field per character.
+- [Popover](reference/popover.md): A small window next to the button that opens it.
+- [Progress](reference/progress.md): How far something is. A value of null means that nobody knows.
+- [RadioGroup](reference/radio-group.md): One choice out of a few that are all visible.
+- [RatingGroup](reference/rating-group.md): A rating in stars. The first Item has index 1.
+- [ScrollArea](reference/scroll-area.md): An area with scrollbars of its own look. Give Viewport a height.
+- [Select](reference/select.md): One or several options out of a list that opens.
+- [Slider](reference/slider.md): One or several numbers on a line. The value is a list with one number per Thumb.
+- [Splitter](reference/splitter.md): Panels with handles between them. A ResizeTrigger names its neighbors, such as id="list:details".
+- [Steps](reference/steps.md): A task in several steps. The first has index 0. Content with an index after the last step shows when all are done.
+- [Switch](reference/switch.md): Turns a setting on or off at once.
+- [Tabs](reference/tabs.md): Views of which one is shown at a time.
+- [TagsInput](reference/tags-input.md): A list of short texts. Render one Item per entry of value with For.
+- [Toast](reference/toast.md): A short message that goes away by itself. Keep a list in state, render it in Toast.Region and remove an entry when it closes.
+- [Toggle](reference/toggle.md): A button that stays pressed.
+- [ToggleGroup](reference/toggle-group.md): Buttons of which one or several stay pressed.
+- [Tooltip](reference/tooltip.md): A short hint for the element under the pointer or with the focus.
+- [TreeView](reference/tree-view.md): Entries inside entries, such as folders and files. Put a Branch or Item into BranchContent. Space checks an entry that has a NodeCheckbox.
+
+Everything at once, as JSON: [reference/index.json](reference/index.json)
+
+## Plain elements
+
+They have a look but no behavior, and need no page code. Every attribute and event of an element works, and `as` turns them into another one.
+
+- [Button](reference/button.md): Does something. Only with an icon and no text it is square, and needs an `aria-label`. `busy` turns the icon into a spinner.
+- [Badge](reference/badge.md): Says how something is doing, in a word or a number. `busy` makes its dot pulse.
+- [Card](reference/card.md): A surface for things that belong together. With `scroll`, its content scrolls once it is higher than the `max-height` you give it. With `as="button"` or `as="a"` all of it can be pressed, and `aria-pressed` or `aria-current` shows that it is chosen.
+- [Callout](reference/callout.md): A box that stands out, for a notice or a question with its answer.
+- [Icon](reference/icon.md): A small drawing in the color of the text. Give it `role="img"`, `aria-label` and `aria-hidden={undefined}` if nothing next to it says the same.
+- [Text](reference/text.md): Text that is quieter, louder, smaller or larger than what is around it.
+- [Stack](reference/stack.md): One below the other.
+- [Row](reference/row.md): Side by side, in several lines if there is no room.
+- [Grid](reference/grid.md): As many equal columns as fit. `columns` says how wide they are at least.
+- [InputGroup](reference/input-group.md): Makes a text field and what is in it, such as an icon or a button, look like one field.
+- [Skeleton](reference/skeleton.md): Keeps the place of a text that is still loading.
+- [Spinner](reference/spinner.md): Turns while something is loading.
+- [Layout](reference/layout.md): The frame of an app: a sidebar, the content and maybe details beside it. On a narrow screen they follow each other. A page with details of its own puts a second one without a sidebar into `Layout.Main`.
+- [Nav](reference/nav.md): Links to the parts of an app. Give it an `aria-label`.
+- [List](reference/list.md): Entries below each other. `lines` puts lines between them instead of space.
+- [Timeline](reference/timeline.md): What happened, step by step, along a line.
+- [Meter](reference/meter.md): How a whole is divided. Give it an `aria-label` that says it in words. For how far something is, use `Progress`.
