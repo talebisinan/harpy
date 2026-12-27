@@ -4,7 +4,7 @@ A full-stack TypeScript UI framework for [Bun](https://bun.com), with JSX and re
 
 You build an app from **features**. A feature is a state, the actions that change it, and a view. By default it runs in a Web Worker, so its code doesn't block the page. You can also run it on the page's main thread or on the server, by changing one line.
 
-> **Status:** version 0.1.0. The API can still change, and Harpy isn't on npm yet.
+> **Status:** version 0.1.1. The API can still change, and Harpy isn't on npm yet.
 
 ## Example
 
