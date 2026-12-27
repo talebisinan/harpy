@@ -13,7 +13,7 @@ A [feature runs](where-features-run.md) in a background worker (the default), in
 
 **From JSX to the page** (`packages/jsx`, `packages/dom`)
 
-1. A component runs once. The renderer never touches the DOM. It writes **patches**, such as "copy this template", "set this text" or "set this attribute". The fixed shape of an element is sent once as a template and copied from then on.
+1. A component runs once. The renderer never touches the DOM. It writes **patches**, such as "copy this template", "set this text" or "set this attribute". The fixed shape of an element is sent once as a template and copied from then on. A build also writes these fixed parts only once in the code, so that each copy is just the list of its values (`packages/bun/src/prepared-jsx.ts`). Elements with spread props or `key` stay ordinary JSX, and so does the server code of a `--compile` build.
 2. Each live part, such as `{count()}`, becomes an effect of its own. `serveApp` compiles these calls into functions so that they can run again (`packages/bun/src/live-expressions.ts`).
 3. In the page, `DomApplier` (`packages/dom/src/applier.ts`) applies the patches. It touches only the nodes that they name.
 

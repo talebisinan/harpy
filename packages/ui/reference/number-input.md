@@ -103,6 +103,7 @@ export default () => (
 - `allowOverflow` (`boolean`, default true): Whether to allow the value overflow the min/max range
 - `formatOptions` (`Intl.NumberFormatOptions`): The options to pass to the `Intl.NumberFormat` constructor
 - `locale` (`string`, default "en-US"): The current locale. Based on the BCP 47 definition.
+- `valueFormat` (`"text" | "number"`, default "text"): How value, the handlers and a form write the number. "text" is what the field shows, such as "1.234,50 €", so a start value is read as people write it in that locale. "number" is a plain number such as "1234.5", whatever locale and formatOptions make of it on the screen. Use it whenever a program reads the number. To show numbers as in the locale without any other wish, set formatOptions to {}.
 - `onValueChange` (`((details: { value: string; valueAsNumber: number }) => void)`): Function invoked when the value changes
 - `onValueInvalid` (`((details: { reason: ValidityState }) => void)`): Function invoked when the value overflows or underflows the min/max range
 - `onValueCommit` (`((details: { value: string; valueAsNumber: number }) => void)`): Function invoked when the value is committed (when the input is blurred or the Enter key is pressed)

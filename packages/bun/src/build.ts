@@ -4,7 +4,7 @@ import { basename, dirname } from "node:path";
 import { toBrowserCode } from "./browser-code.ts";
 import { findFeatureFiles, type ExportedFeature, type FeatureFile } from "./feature-files.ts";
 import { findFunctionFiles, type FunctionFile } from "./function-files.ts";
-import { liveExpressions, makeCallsLive } from "./live-expressions.ts";
+import { compileJsx, liveExpressions } from "./live-expressions.ts";
 import { findPageFiles } from "./page-files.ts";
 import { joinStyles } from "./styles.ts";
 
@@ -234,7 +234,7 @@ function loadFeatures(files: readonly FeatureFile[], included: readonly FeatureF
         if (file === undefined || included.includes(file)) {
           const source = await Bun.file(path).text();
           const contents = file?.place === "both" ? toBrowserCode(path, source) : source;
-          return path.endsWith("x") ? { contents: makeCallsLive(path, contents), loader: "tsx" } : { contents, loader: "ts" };
+          return path.endsWith("x") ? { contents: compileJsx(path, contents), loader: "tsx" } : { contents, loader: "ts" };
         }
         const contents = file.features
           .map(({ exportName, name, place, path, description }) =>

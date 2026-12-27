@@ -39,6 +39,29 @@ const filePart = (getter: string) => (context: PartContext): Props => {
   return entry === undefined ? { hidden: true } : context.api[getter](entry);
 };
 
+/**
+ * The field that a form reads holds whatever was picked last, also if it was rejected, and nothing after a picker
+ * that was closed without a choice. What is shown decides.
+ */
+function hiddenInput({ api, element, host }: PartContext): Props {
+  const input = element as HTMLInputElement;
+  const { onclick, disabled: _, ...props } = api["getHiddenInputProps"]() as Props & { onclick: (event: Event) => void };
+  const accepted = api["acceptedFiles"] as File[];
+  if (input.files?.length !== accepted.length || accepted.some((file, index) => input.files![index] !== file)) {
+    const transfer = new DataTransfer();
+    for (const file of accepted) transfer.items.add(file);
+    input.files = transfer.files;
+  }
+  return {
+    ...props,
+    // The machine also disables what can only be read, and then a form does not send it.
+    disabled: host.options["disabled"] === true,
+    // The browser focuses it to say that a file is missing.
+    onfocusin: () => (host.partsNamed("trigger")[0] ?? host.partsNamed("dropzone")[0])?.focus(),
+    onclick: (event: Event) => (host.options["readOnly"] === true ? event.preventDefault() : onclick(event)),
+  };
+}
+
 const isImage = ({ file }: Entry): boolean => file.type.startsWith("image/");
 
 defineHost({
@@ -50,6 +73,7 @@ defineHost({
     rejectedFiles: { toPlain: (files: FileRejection[]) => files.map(describeRejection) },
   },
   parts: {
+    hiddenInput,
     itemGroup: ({ api }) => {
       // The group does not know which files the feature puts into it.
       const { "data-type": _, ...props } = api["getItemGroupProps"]();
@@ -73,7 +97,11 @@ defineHost({
       return entry === undefined ? "" : context.api["getFileSize"](entry.file);
     },
   },
-  connected: ({ element }) => {
+  form: { values: ["acceptedFiles", "rejectedFiles"], controls: [], buttons: ["trigger", "dropzone"] },
+  connected: host => {
+    const { element } = host;
+    // The machine says nothing if a pick changes nothing, but the field has changed.
+    for (const type of ["input", "cancel"]) element.addEventListener(type, () => setTimeout(() => host.refresh()));
     let previous: FileDetails[] = [];
     element.addEventListener("filechange", event => {
       const { acceptedFiles, rejectedFiles } = (event as CustomEvent<{ acceptedFiles: FileDetails[]; rejectedFiles: FileDetails[] }>).detail;

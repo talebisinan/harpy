@@ -78,3 +78,62 @@ test("refuses a key that appears twice, wherever it is", () => {
     expect(() => update(keys)).toThrow("unique key");
   }
 });
+
+test("works out the key of a new item once, and finds a second one before anything changes", () => {
+  const asked: number[] = [];
+  const changes: string[] = [];
+  const list = new KeyedList(
+    (item: number) => (asked.push(item), item),
+    {
+      create: ({ key }) => changes.push(`+${key}`),
+      move: ({ key }) => changes.push(`~${key}`),
+      remove: (rows, areAll) => changes.push(`-${rows.map(({ key }) => key)}${areAll ? " all" : ""}`),
+    },
+    END,
+    false,
+  );
+  list.update([1, 2]);
+  list.update([1, 2, 3, 4]);
+  expect(asked.splice(0)).toEqual([1, 2, 3, 4]);
+  expect(() => list.update([1, 2, 3, 4, 5, 1])).toThrow("unique key");
+  expect(changes.splice(0)).toEqual(["+1", "+2", "+3", "+4"]);
+  list.update([1, 4]);
+  list.update([7, 8]);
+  list.update([]);
+  expect(changes).toEqual(["-2,3", "-1,4 all", "+7", "+8", "-7,8 all"]);
+});
+
+/** How many of the objects are still there after collecting garbage. */
+async function countAlive(refs: readonly WeakRef<object>[]): Promise<number> {
+  // What a WeakRef points at stays until the current job ends.
+  await Bun.sleep(0);
+  Bun.gc(true);
+  return refs.filter(ref => ref.deref() !== undefined).length;
+}
+
+test("an emptied list keeps one row, until it has rows again or is disposed", async () => {
+  // Many lists, so that a row or two found by chance on the stack does not matter.
+  const made: WeakRef<Row>[] = [];
+  const lists = Array.from({ length: 50 }, () => new KeyedList(
+    (n: number) => n,
+    { create: row => void made.push(new WeakRef(row)), move: () => {}, remove: () => {} },
+    END,
+    false,
+  ));
+  const updateAll = (values: number[]) => lists.forEach(list => list.update(values));
+  updateAll([1, 2, 3]);
+  updateAll([]);
+  updateAll([]);
+  const kept = await countAlive(made);
+  expect(kept).toBeGreaterThan(40);
+  expect(kept).toBeLessThan(60);
+
+  const before = made.splice(0);
+  updateAll([4]);
+  expect(await countAlive(before)).toBeLessThan(10);
+
+  updateAll([]);
+  lists.forEach(list => list.dispose());
+  expect(await countAlive(made)).toBeLessThan(10);
+  expect(lists).toHaveLength(50);
+});

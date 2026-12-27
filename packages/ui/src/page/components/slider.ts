@@ -6,5 +6,9 @@ defineHost({
   definition,
   machine,
   connect,
+  parts: {
+    hiddenInput: ({ api, item, host }) => ({ ...api["getHiddenInputProps"](item), disabled: host.options["disabled"] === true }),
+  },
   text: { valueText: ({ api }) => api["value"].join(" – ") },
+  form: { values: ["value"], controls: ["thumb"] },
 });

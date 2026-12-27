@@ -9,7 +9,7 @@ import { joinStyles } from "../../bun/src/styles.ts";
 import reference from "../reference/index.json";
 import { LOOKS } from "../scripts/additions.ts";
 import { elementGroups } from "../src/elements.ts";
-import type { Entry, PartToStyle } from "harpy:examples";
+import type { Entry, Option, PartToStyle } from "harpy:examples";
 import { GROUPS } from "./groups.ts";
 
 const root = `${import.meta.dir}/..`;
@@ -18,7 +18,7 @@ const target = `${import.meta.dir}/index.html`;
 
 type EntryData = Omit<Entry, "examples">;
 const summaries = new Map<string, EntryData>();
-for (const { name, scope, summary, parts } of reference) {
+for (const { name, scope, summary, parts, props } of reference) {
   summaries.set(scope, {
     id: scope, title: name, summary,
     parts: parts.map(({ name: part, selector, attributes, variables }): PartToStyle => ({
@@ -26,6 +26,8 @@ for (const { name, scope, summary, parts } of reference) {
       selector,
       states: [...(part === "Root" ? Object.entries(LOOKS[scope] ?? {}) : []), ...Object.entries(attributes), ...Object.entries(variables)] as [string, string][],
     })),
+    options: Object.entries(props as Record<string, { type: string; description: string; defaultValue?: string | null }>).map(
+      ([option, { type, description, defaultValue }]): Option => ({ name: option, type, meaning: description, initially: defaultValue ?? "" })),
   });
 }
 for (const { name, summary, parts } of elementGroups) {
@@ -38,6 +40,7 @@ for (const { name, summary, parts } of elementGroups) {
       states: Object.entries(options).map(([option, values]) =>
         values === "number" ? [`--${option}`, "a number"] : [`data-${option}`, values === "boolean" ? "present when on" : values.join(", ")]),
     })),
+    options: [],
   });
 }
 

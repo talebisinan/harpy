@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readPatches, type PatchBatch, type PatchHandler } from "@harpy/protocol";
 import { applyUpdates, createState, onCleanup } from "@harpy/reactive";
-import { For, render, Show, type Child } from "../src/index.ts";
+import { For, render, Show, VirtualList, type Child } from "../src/index.ts";
 import { jsx } from "../src/jsx-runtime.ts";
 
 /** Renders without any DOM and returns the patches of each later update by name. */
@@ -133,4 +133,45 @@ test("emptying a list that fills its parent takes one patch", () => {
     <ul><For each={items} key={n => n}>{n => <li>{n}</li>}</For></ul>
   ));
   expect(patchesOf(() => items.set([])).calls.map(([name]) => name)).toEqual(["removeAll"]);
+});
+
+test("the row that an emptied list keeps does not keep the rows of the lists inside it", async () => {
+  const made: WeakRef<object>[] = [];
+  /** Items that nothing but the rows of a list inside holds. */
+  const fresh = () => Array.from({ length: 100 }, (_, id) => {
+    const item = { id };
+    made.push(new WeakRef(item));
+    return item;
+  });
+  const Inner = () => <For each={fresh} key={item => item.id}>{item => <li>{() => item().id}</li>}</For>;
+  const items = createState([1]);
+  const { view, patchesOf } = renderPatches(() => (
+    <div>
+      <For each={items} key={n => n}>
+        {() => (
+          <section>
+            <ul><Inner /></ul>
+            <Show when={true}><Inner /></Show>
+            <ol><VirtualList each={fresh}>{item => <li>{() => item().id}</li>}</VirtualList></ol>
+          </section>
+        )}
+      </For>
+    </div>
+  ));
+  expect(made).toHaveLength(300);
+  patchesOf(() => items.set([]));
+  await Bun.sleep(0);
+  Bun.gc(true);
+  expect(made.filter(ref => ref.deref() !== undefined).length).toBeLessThan(10);
+  view.dispose();
+});
+
+test("an emptied list removes all nodes of rows that are lists themselves", () => {
+  const items = createState([1, 2]);
+  const { patchesOf } = renderPatches(() => (
+    <ul><For each={items} key={n => n}>{n => <For each={[n(), n() + 10]} key={m => m}>{m => <li>{m}</li>}</For>}</For></ul>
+  ));
+  const { calls } = patchesOf(() => items.set([]));
+  // Two items and the marker at the end of each inner list.
+  expect(calls.find(([name]) => name === "removeAll")?.[2]).toHaveLength(6);
 });

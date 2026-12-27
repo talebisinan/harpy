@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { applyUpdates, createState, computed, onCleanup, untracked, Scope, effect } from "../src/index.ts";
+import { applyUpdates, createState, computed, onCleanup, untracked, Scope, effect, type Owned } from "../src/index.ts";
 
 describe("computed", () => {
   test("computes lazily and caches", () => {
@@ -207,4 +207,60 @@ test("random graphs match a plain recomputation", () => {
     }
     for (const stop of stops) stop();
   }
+});
+
+/** Something owned that notes down when it is disposed. */
+function noted(log: string[], name: string, then: () => void = () => {}): Owned {
+  return { nextOwned: null, dispose: () => (log.push(name), then()) };
+}
+
+describe("a disposed scope", () => {
+  test("disposes what it owns once, newest first, and never again", () => {
+    const log: string[] = [];
+    const scope = new Scope(null);
+    scope.own(noted(log, "first"));
+    scope.own(noted(log, "second"));
+    scope.dispose();
+    scope.dispose();
+    scope.reset();
+    expect(log).toEqual(["second", "first"]);
+    expect(() => scope.run(() => {})).toThrow("disposed scope");
+  });
+
+  test("keeps what arrives during or after disposal apart from what is disposed", () => {
+    const log: string[] = [];
+    const scope = new Scope(null);
+    scope.own(noted(log, "first"));
+    scope.own(noted(log, "second", () => {
+      scope.own(noted(log, "during"));
+      // Disposes only what has just arrived.
+      scope.reset();
+      scope.dispose();
+    }));
+    scope.dispose();
+    expect(log).toEqual(["second", "during", "first"]);
+    log.length = 0;
+    scope.own(noted(log, "after"));
+    scope.dispose();
+    expect(log).toEqual([]);
+    scope.reset();
+    scope.reset();
+    expect(log).toEqual(["after"]);
+  });
+
+  test("tells what it disposed to let go, also inside watchers and inner scopes", () => {
+    const log: string[] = [];
+    const holder = (name: string): Owned => ({ ...noted([], name), forget: () => log.push(name) });
+    const scope = new Scope(null);
+    scope.run(() => {
+      scope.own(holder("own"));
+      new Scope().own(holder("inner scope"));
+      effect(() => Scope.current!.own(holder("watcher")));
+    });
+    scope.forget();
+    expect(log).toEqual([]);
+    scope.dispose();
+    scope.forget();
+    expect(log).toEqual(["watcher", "inner scope", "own"]);
+  });
 });

@@ -9,7 +9,7 @@ export const GROUPS: Readonly<Record<string, readonly (readonly [name: string, .
     ["select"], ["combobox"], ["listbox"], ["slider"], ["rating-group"],
   ],
   "Fields": [
-    ["field"], ["number-input", "number-input-row"], ["password-input"], ["pin-input"], ["tags-input"], ["editable"],
+    ["field", "field-controls"], ["number-input", "number-input-row"], ["password-input"], ["pin-input"], ["tags-input"], ["editable"],
     ["file-upload"], ["clipboard"], ["date-picker"], ["color-picker"],
   ],
   "Popups": [["dialog", "alert-dialog", "composition"], ["drawer"], ["popover"], ["menu", "context-menu"], ["tooltip"], ["hover-card"], ["toast"]],

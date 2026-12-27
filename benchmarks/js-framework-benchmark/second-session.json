@@ -1,0 +1,1714 @@
+{
+  "format": 2,
+  "commit": "b1b9f732a174c03f5bc9ecc8b1aeec89ff04b144",
+  "machine": "AMD Ryzen 9 7900X3D 12-Core Processor, 24 threads, 62 GB, Linux 7.3.6",
+  "browser": "Chromium 156.0.8078.159 built on Debian GNU/Linux 12 (bookworm) (--no-sandbox)",
+  "sittings": [
+    {
+      "date": "2026-12-27T18:18:29.986Z",
+      "command": "bun benchmarks/js-framework-benchmark/measure.ts --frameworks harpy,harpy-before,solid,svelte,vue,react-hooks --iterations 1 --rounds 6 --out harpy-now.json"
+    }
+  ],
+  "iterations": 1,
+  "benchmarks": [
+    "01_run1k",
+    "02_replace1k",
+    "03_update10th1k_x16",
+    "04_select1k",
+    "05_swap1k",
+    "06_remove-one-1k",
+    "07_create10k",
+    "08_create1k-after1k_x2",
+    "09_clear1k_x8"
+  ],
+  "frameworks": {
+    "harpy": {
+      "version": "0.0.0",
+      "build": "75534b381a884c60"
+    },
+    "harpy-before": {
+      "version": "0.0.0",
+      "build": "f0b76260cdcadde2"
+    },
+    "solid": {
+      "version": "1.9.3",
+      "build": "9a7954aedff39e0f"
+    },
+    "svelte": {
+      "version": "5.42.1",
+      "build": "38f1cfb64a26539a"
+    },
+    "vue": {
+      "version": "3.5.39",
+      "build": "8d6ccbd2c17fdf61"
+    },
+    "react-hooks": {
+      "version": "19.2.0",
+      "build": "5935aac43e908d23"
+    }
+  },
+  "rounds": [
+    {
+      "sitting": 0,
+      "order": [
+        "harpy",
+        "react-hooks",
+        "harpy-before",
+        "svelte",
+        "vue",
+        "solid"
+      ],
+      "runs": [
+        {
+          "framework": "harpy",
+          "loadBefore": 8.54,
+          "loadAfter": 6.44,
+          "benchmarks": {
+            "01_run1k": [
+              72.1
+            ],
+            "02_replace1k": [
+              80.7
+            ],
+            "03_update10th1k_x16": [
+              39.4
+            ],
+            "04_select1k": [
+              7.6,
+              8.8,
+              7.4,
+              7.9,
+              8.7,
+              8,
+              7.5,
+              10.8,
+              7.1,
+              8.1,
+              6.7
+            ],
+            "05_swap1k": [
+              38.1
+            ],
+            "06_remove-one-1k": [
+              36.5
+            ],
+            "07_create10k": [
+              765.3
+            ],
+            "08_create1k-after1k_x2": [
+              95.3
+            ],
+            "09_clear1k_x8": [
+              34.6
+            ]
+          }
+        },
+        {
+          "framework": "react-hooks",
+          "loadBefore": 6.44,
+          "loadAfter": 5.76,
+          "benchmarks": {
+            "01_run1k": [
+              103.6
+            ],
+            "02_replace1k": [
+              96.5
+            ],
+            "03_update10th1k_x16": [
+              37.5
+            ],
+            "04_select1k": [
+              11.5,
+              12.5,
+              14.9,
+              12.8,
+              15.6,
+              10.5,
+              11.4,
+              12.1,
+              15.7,
+              11,
+              10
+            ],
+            "05_swap1k": [
+              347.3
+            ],
+            "06_remove-one-1k": [
+              37.5
+            ],
+            "07_create10k": [
+              940.9
+            ],
+            "08_create1k-after1k_x2": [
+              85.6
+            ],
+            "09_clear1k_x8": [
+              51.3
+            ]
+          }
+        },
+        {
+          "framework": "harpy-before",
+          "loadBefore": 5.76,
+          "loadAfter": 6.45,
+          "benchmarks": {
+            "01_run1k": [
+              76.7
+            ],
+            "02_replace1k": [
+              81.2
+            ],
+            "03_update10th1k_x16": [
+              35.4
+            ],
+            "04_select1k": [
+              7.3,
+              7.2,
+              8.7,
+              7.4,
+              11.9,
+              9.5,
+              8,
+              8.3,
+              9.7,
+              7.8,
+              9.5
+            ],
+            "05_swap1k": [
+              53.7
+            ],
+            "06_remove-one-1k": [
+              41
+            ],
+            "07_create10k": [
+              937
+            ],
+            "08_create1k-after1k_x2": [
+              89.9
+            ],
+            "09_clear1k_x8": [
+              38.4
+            ]
+          }
+        },
+        {
+          "framework": "svelte",
+          "loadBefore": 6.45,
+          "loadAfter": 5.89,
+          "benchmarks": {
+            "01_run1k": [
+              82.2
+            ],
+            "02_replace1k": [
+              86.1
+            ],
+            "03_update10th1k_x16": [
+              40.8
+            ],
+            "04_select1k": [
+              13.3,
+              10.4,
+              10.7,
+              11.8,
+              11.8,
+              9.5,
+              14.1,
+              13.4,
+              13.5,
+              12,
+              12.5
+            ],
+            "05_swap1k": [
+              48.8
+            ],
+            "06_remove-one-1k": [
+              49
+            ],
+            "07_create10k": [
+              793.5
+            ],
+            "08_create1k-after1k_x2": [
+              79.1
+            ],
+            "09_clear1k_x8": [
+              39.4
+            ]
+          }
+        },
+        {
+          "framework": "vue",
+          "loadBefore": 5.89,
+          "loadAfter": 5.58,
+          "benchmarks": {
+            "01_run1k": [
+              82
+            ],
+            "02_replace1k": [
+              105.7
+            ],
+            "03_update10th1k_x16": [
+              51.2
+            ],
+            "04_select1k": [
+              8.3,
+              10.7,
+              8.1,
+              10.4,
+              7.9,
+              10.6,
+              7.5,
+              8.6,
+              9,
+              8.5,
+              9.5
+            ],
+            "05_swap1k": [
+              49.7
+            ],
+            "06_remove-one-1k": [
+              48.8
+            ],
+            "07_create10k": [
+              875
+            ],
+            "08_create1k-after1k_x2": [
+              95.8
+            ],
+            "09_clear1k_x8": [
+              38.2
+            ]
+          }
+        },
+        {
+          "framework": "solid",
+          "loadBefore": 5.58,
+          "loadAfter": 7.78,
+          "benchmarks": {
+            "01_run1k": [
+              85.7
+            ],
+            "02_replace1k": [
+              90.7
+            ],
+            "03_update10th1k_x16": [
+              84.4
+            ],
+            "04_select1k": [
+              9.9,
+              10,
+              9.5,
+              11.1,
+              8.7,
+              9.8,
+              9.1,
+              10.2,
+              8.5,
+              9.5,
+              6.9
+            ],
+            "05_swap1k": [
+              49.9
+            ],
+            "06_remove-one-1k": [
+              43
+            ],
+            "07_create10k": [
+              789.1
+            ],
+            "08_create1k-after1k_x2": [
+              79.5
+            ],
+            "09_clear1k_x8": [
+              38.7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "svelte",
+        "react-hooks",
+        "vue",
+        "solid",
+        "harpy",
+        "harpy-before"
+      ],
+      "runs": [
+        {
+          "framework": "svelte",
+          "loadBefore": 7.78,
+          "loadAfter": 7.9,
+          "benchmarks": {
+            "01_run1k": [
+              76
+            ],
+            "02_replace1k": [
+              97.5
+            ],
+            "03_update10th1k_x16": [
+              32.6
+            ],
+            "04_select1k": [
+              9.8,
+              11.5,
+              12.2,
+              12,
+              12.6,
+              13.2,
+              12.9,
+              10.7,
+              15.9,
+              15.7,
+              13.9
+            ],
+            "05_swap1k": [
+              64.2
+            ],
+            "06_remove-one-1k": [
+              46.1
+            ],
+            "07_create10k": [
+              858
+            ],
+            "08_create1k-after1k_x2": [
+              138.4
+            ],
+            "09_clear1k_x8": [
+              58.2
+            ]
+          }
+        },
+        {
+          "framework": "react-hooks",
+          "loadBefore": 7.9,
+          "loadAfter": 23.01,
+          "benchmarks": {
+            "01_run1k": [
+              143.1
+            ],
+            "02_replace1k": [
+              151.4
+            ],
+            "03_update10th1k_x16": [
+              119.6
+            ],
+            "04_select1k": [
+              24.9,
+              25.9,
+              23,
+              8.4,
+              28.5,
+              18.6,
+              23.9,
+              17.3,
+              18.7,
+              25.7,
+              26.7
+            ],
+            "05_swap1k": [
+              466.7
+            ],
+            "06_remove-one-1k": [
+              65.8
+            ],
+            "07_create10k": [
+              1356.8
+            ],
+            "08_create1k-after1k_x2": [
+              131.1
+            ],
+            "09_clear1k_x8": [
+              68.4
+            ]
+          }
+        },
+        {
+          "framework": "vue",
+          "loadBefore": 23.01,
+          "loadAfter": 22.24,
+          "benchmarks": {
+            "01_run1k": [
+              104.9
+            ],
+            "02_replace1k": [
+              103.2
+            ],
+            "03_update10th1k_x16": [
+              38
+            ],
+            "04_select1k": [
+              10.6,
+              9.3,
+              11.4,
+              6.3,
+              7.3,
+              11.3,
+              12,
+              17.1,
+              16.9,
+              22.5,
+              10.7
+            ],
+            "05_swap1k": [
+              72
+            ],
+            "06_remove-one-1k": [
+              77.8
+            ],
+            "07_create10k": [
+              1024.1
+            ],
+            "08_create1k-after1k_x2": [
+              135.3
+            ],
+            "09_clear1k_x8": [
+              65.6
+            ]
+          }
+        },
+        {
+          "framework": "solid",
+          "loadBefore": 22.24,
+          "loadAfter": 20.48,
+          "benchmarks": {
+            "01_run1k": [
+              102.1
+            ],
+            "02_replace1k": [
+              111.4
+            ],
+            "03_update10th1k_x16": [
+              53.2
+            ],
+            "04_select1k": [
+              11.1,
+              11.7,
+              9.8,
+              9.8,
+              11.7,
+              17.4,
+              8.2,
+              11.8,
+              12.6,
+              11.8,
+              13.5
+            ],
+            "05_swap1k": [
+              54.5
+            ],
+            "06_remove-one-1k": [
+              47.6
+            ],
+            "07_create10k": [
+              967
+            ],
+            "08_create1k-after1k_x2": [
+              103.9
+            ],
+            "09_clear1k_x8": [
+              43.4
+            ]
+          }
+        },
+        {
+          "framework": "harpy",
+          "loadBefore": 20.48,
+          "loadAfter": 16.88,
+          "benchmarks": {
+            "01_run1k": [
+              83
+            ],
+            "02_replace1k": [
+              91.2
+            ],
+            "03_update10th1k_x16": [
+              39.3
+            ],
+            "04_select1k": [
+              9.1,
+              8.8,
+              10.3,
+              9.6,
+              11.9,
+              8.6,
+              7.3,
+              9.1,
+              8.2,
+              10.5,
+              14.7
+            ],
+            "05_swap1k": [
+              48.8
+            ],
+            "06_remove-one-1k": [
+              52.2
+            ],
+            "07_create10k": [
+              875.2
+            ],
+            "08_create1k-after1k_x2": [
+              90
+            ],
+            "09_clear1k_x8": [
+              40.6
+            ]
+          }
+        },
+        {
+          "framework": "harpy-before",
+          "loadBefore": 16.88,
+          "loadAfter": 11.46,
+          "benchmarks": {
+            "01_run1k": [
+              90.7
+            ],
+            "02_replace1k": [
+              97.4
+            ],
+            "03_update10th1k_x16": [
+              46.3
+            ],
+            "04_select1k": [
+              12.7,
+              12.5,
+              11.7,
+              12,
+              8.4,
+              9.8,
+              9.7,
+              10.9,
+              11.7,
+              11.2,
+              9.9
+            ],
+            "05_swap1k": [
+              62.1
+            ],
+            "06_remove-one-1k": [
+              43.1
+            ],
+            "07_create10k": [
+              856.8
+            ],
+            "08_create1k-after1k_x2": [
+              92.4
+            ],
+            "09_clear1k_x8": [
+              41.3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "solid",
+        "vue",
+        "harpy-before",
+        "harpy",
+        "react-hooks",
+        "svelte"
+      ],
+      "runs": [
+        {
+          "framework": "solid",
+          "loadBefore": 11.46,
+          "loadAfter": 10.98,
+          "benchmarks": {
+            "01_run1k": [
+              85.4
+            ],
+            "02_replace1k": [
+              97.6
+            ],
+            "03_update10th1k_x16": [
+              45.1
+            ],
+            "04_select1k": [
+              16.4,
+              13.1,
+              13.2,
+              11.1,
+              11.3,
+              13.7,
+              11.6,
+              7.9,
+              16.7,
+              13.3,
+              9.8
+            ],
+            "05_swap1k": [
+              45.6
+            ],
+            "06_remove-one-1k": [
+              35.5
+            ],
+            "07_create10k": [
+              883.5
+            ],
+            "08_create1k-after1k_x2": [
+              92.5
+            ],
+            "09_clear1k_x8": [
+              48.6
+            ]
+          }
+        },
+        {
+          "framework": "vue",
+          "loadBefore": 10.98,
+          "loadAfter": 12.45,
+          "benchmarks": {
+            "01_run1k": [
+              102.2
+            ],
+            "02_replace1k": [
+              108.6
+            ],
+            "03_update10th1k_x16": [
+              64
+            ],
+            "04_select1k": [
+              15.6,
+              13.3,
+              15.1,
+              18.9,
+              11.2,
+              11,
+              11.5,
+              14.5,
+              14.1,
+              12.7,
+              11.7
+            ],
+            "05_swap1k": [
+              46.4
+            ],
+            "06_remove-one-1k": [
+              51.1
+            ],
+            "07_create10k": [
+              913.2
+            ],
+            "08_create1k-after1k_x2": [
+              113.9
+            ],
+            "09_clear1k_x8": [
+              51.4
+            ]
+          }
+        },
+        {
+          "framework": "harpy-before",
+          "loadBefore": 12.45,
+          "loadAfter": 13.7,
+          "benchmarks": {
+            "01_run1k": [
+              98
+            ],
+            "02_replace1k": [
+              96.5
+            ],
+            "03_update10th1k_x16": [
+              44.6
+            ],
+            "04_select1k": [
+              11.8,
+              12.7,
+              11,
+              15.8,
+              13.5,
+              15.1,
+              12.3,
+              15.9,
+              13,
+              12.9,
+              12.9
+            ],
+            "05_swap1k": [
+              60
+            ],
+            "06_remove-one-1k": [
+              43.9
+            ],
+            "07_create10k": [
+              1188.2
+            ],
+            "08_create1k-after1k_x2": [
+              166.8
+            ],
+            "09_clear1k_x8": [
+              40
+            ]
+          }
+        },
+        {
+          "framework": "harpy",
+          "loadBefore": 13.7,
+          "loadAfter": 12.67,
+          "benchmarks": {
+            "01_run1k": [
+              86.2
+            ],
+            "02_replace1k": [
+              100.9
+            ],
+            "03_update10th1k_x16": [
+              51.9
+            ],
+            "04_select1k": [
+              15.7,
+              9.2,
+              9.7,
+              12.7,
+              14.1,
+              9.9,
+              10.8,
+              10.2,
+              17.6,
+              12.3,
+              18.4
+            ],
+            "05_swap1k": [
+              52.8
+            ],
+            "06_remove-one-1k": [
+              48.8
+            ],
+            "07_create10k": [
+              956.5
+            ],
+            "08_create1k-after1k_x2": [
+              109.6
+            ],
+            "09_clear1k_x8": [
+              43.8
+            ]
+          }
+        },
+        {
+          "framework": "react-hooks",
+          "loadBefore": 12.67,
+          "loadAfter": 11.82,
+          "benchmarks": {
+            "01_run1k": [
+              118.5
+            ],
+            "02_replace1k": [
+              116.8
+            ],
+            "03_update10th1k_x16": [
+              51.9
+            ],
+            "04_select1k": [
+              11.6,
+              16.9,
+              18.7,
+              18.1,
+              16.9,
+              18.9,
+              17.7,
+              17.5,
+              13.7,
+              17.7,
+              19.3
+            ],
+            "05_swap1k": [
+              412.8
+            ],
+            "06_remove-one-1k": [
+              46.6
+            ],
+            "07_create10k": [
+              1103.3
+            ],
+            "08_create1k-after1k_x2": [
+              122.5
+            ],
+            "09_clear1k_x8": [
+              71.2
+            ]
+          }
+        },
+        {
+          "framework": "svelte",
+          "loadBefore": 11.82,
+          "loadAfter": 13.07,
+          "benchmarks": {
+            "01_run1k": [
+              94.4
+            ],
+            "02_replace1k": [
+              100.2
+            ],
+            "03_update10th1k_x16": [
+              52.1
+            ],
+            "04_select1k": [
+              17.6,
+              12.3,
+              15.6,
+              12.5,
+              16.6,
+              19.5,
+              15.6,
+              13.3,
+              15.5,
+              18.9,
+              13.1
+            ],
+            "05_swap1k": [
+              56.8
+            ],
+            "06_remove-one-1k": [
+              49.9
+            ],
+            "07_create10k": [
+              921.3
+            ],
+            "08_create1k-after1k_x2": [
+              104.5
+            ],
+            "09_clear1k_x8": [
+              44.1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "svelte",
+        "solid",
+        "vue",
+        "harpy",
+        "react-hooks",
+        "harpy-before"
+      ],
+      "runs": [
+        {
+          "framework": "svelte",
+          "loadBefore": 13.07,
+          "loadAfter": 8.59,
+          "benchmarks": {
+            "01_run1k": [
+              86.3
+            ],
+            "02_replace1k": [
+              90.1
+            ],
+            "03_update10th1k_x16": [
+              39.1
+            ],
+            "04_select1k": [
+              14.1,
+              13,
+              13.7,
+              13.5,
+              14.7,
+              12.8,
+              14.6,
+              12,
+              12.5,
+              13.2,
+              16.2
+            ],
+            "05_swap1k": [
+              54.8
+            ],
+            "06_remove-one-1k": [
+              42.6
+            ],
+            "07_create10k": [
+              861.8
+            ],
+            "08_create1k-after1k_x2": [
+              97.6
+            ],
+            "09_clear1k_x8": [
+              41.6
+            ]
+          }
+        },
+        {
+          "framework": "solid",
+          "loadBefore": 8.59,
+          "loadAfter": 7.13,
+          "benchmarks": {
+            "01_run1k": [
+              88
+            ],
+            "02_replace1k": [
+              96.1
+            ],
+            "03_update10th1k_x16": [
+              56.9
+            ],
+            "04_select1k": [
+              13.1,
+              12.7,
+              12,
+              10.6,
+              9.8,
+              8.8,
+              9.4,
+              10.9,
+              10.4,
+              11.3,
+              14.5
+            ],
+            "05_swap1k": [
+              54.8
+            ],
+            "06_remove-one-1k": [
+              48.9
+            ],
+            "07_create10k": [
+              860.9
+            ],
+            "08_create1k-after1k_x2": [
+              92.1
+            ],
+            "09_clear1k_x8": [
+              40.7
+            ]
+          }
+        },
+        {
+          "framework": "vue",
+          "loadBefore": 7.13,
+          "loadAfter": 10.83,
+          "benchmarks": {
+            "01_run1k": [
+              84.1
+            ],
+            "02_replace1k": [
+              102.5
+            ],
+            "03_update10th1k_x16": [
+              44.9
+            ],
+            "04_select1k": [
+              12.7,
+              8.6,
+              9.8,
+              9.6,
+              8.5,
+              13.9,
+              12.2,
+              12.3,
+              10,
+              12.3,
+              13.1
+            ],
+            "05_swap1k": [
+              50.2
+            ],
+            "06_remove-one-1k": [
+              48.2
+            ],
+            "07_create10k": [
+              897.9
+            ],
+            "08_create1k-after1k_x2": [
+              98.2
+            ],
+            "09_clear1k_x8": [
+              44.3
+            ]
+          }
+        },
+        {
+          "framework": "harpy",
+          "loadBefore": 10.83,
+          "loadAfter": 22.04,
+          "benchmarks": {
+            "01_run1k": [
+              86.9
+            ],
+            "02_replace1k": [
+              90.4
+            ],
+            "03_update10th1k_x16": [
+              49.4
+            ],
+            "04_select1k": [
+              12.9,
+              21.8,
+              12.9,
+              17.8,
+              12.6,
+              9.3,
+              19,
+              18.2,
+              12.6,
+              21,
+              12
+            ],
+            "05_swap1k": [
+              65.9
+            ],
+            "06_remove-one-1k": [
+              55.7
+            ],
+            "07_create10k": [
+              1258.7
+            ],
+            "08_create1k-after1k_x2": [
+              108.6
+            ],
+            "09_clear1k_x8": [
+              46
+            ]
+          }
+        },
+        {
+          "framework": "react-hooks",
+          "loadBefore": 22.04,
+          "loadAfter": 28.03,
+          "benchmarks": {
+            "01_run1k": [
+              117.7
+            ],
+            "02_replace1k": [
+              172.9
+            ],
+            "03_update10th1k_x16": [
+              75.5
+            ],
+            "04_select1k": [
+              23.9,
+              32.7,
+              15.4,
+              23.6,
+              28.9,
+              16.5,
+              14.7,
+              21,
+              20.9,
+              25.1,
+              12.9
+            ],
+            "05_swap1k": [
+              491.7
+            ],
+            "06_remove-one-1k": [
+              57.6
+            ],
+            "07_create10k": [
+              1068.4
+            ],
+            "08_create1k-after1k_x2": [
+              100.6
+            ],
+            "09_clear1k_x8": [
+              53.7
+            ]
+          }
+        },
+        {
+          "framework": "harpy-before",
+          "loadBefore": 28.03,
+          "loadAfter": 13.9,
+          "benchmarks": {
+            "01_run1k": [
+              90.3
+            ],
+            "02_replace1k": [
+              86.6
+            ],
+            "03_update10th1k_x16": [
+              46
+            ],
+            "04_select1k": [
+              9.9,
+              10.1,
+              8.6,
+              9.9,
+              10.2,
+              9.7,
+              8.8,
+              8.7,
+              11.4,
+              7.9,
+              10.7
+            ],
+            "05_swap1k": [
+              49.4
+            ],
+            "06_remove-one-1k": [
+              44.8
+            ],
+            "07_create10k": [
+              838.2
+            ],
+            "08_create1k-after1k_x2": [
+              92.4
+            ],
+            "09_clear1k_x8": [
+              45.8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "harpy-before",
+        "svelte",
+        "harpy",
+        "solid",
+        "vue",
+        "react-hooks"
+      ],
+      "runs": [
+        {
+          "framework": "harpy-before",
+          "loadBefore": 13.9,
+          "loadAfter": 10.49,
+          "benchmarks": {
+            "01_run1k": [
+              82.6
+            ],
+            "02_replace1k": [
+              92.9
+            ],
+            "03_update10th1k_x16": [
+              44.5
+            ],
+            "04_select1k": [
+              11.4,
+              8.1,
+              8.8,
+              11.3,
+              7.5,
+              9,
+              9.9,
+              8.5,
+              8.6,
+              8.5,
+              8
+            ],
+            "05_swap1k": [
+              44.7
+            ],
+            "06_remove-one-1k": [
+              36.7
+            ],
+            "07_create10k": [
+              823.6
+            ],
+            "08_create1k-after1k_x2": [
+              89.7
+            ],
+            "09_clear1k_x8": [
+              40
+            ]
+          }
+        },
+        {
+          "framework": "svelte",
+          "loadBefore": 10.49,
+          "loadAfter": 8.87,
+          "benchmarks": {
+            "01_run1k": [
+              89.4
+            ],
+            "02_replace1k": [
+              87.9
+            ],
+            "03_update10th1k_x16": [
+              43.5
+            ],
+            "04_select1k": [
+              12.8,
+              14,
+              12.1,
+              14.7,
+              15.3,
+              14.3,
+              11.6,
+              14.5,
+              11.5,
+              15.3,
+              15.1
+            ],
+            "05_swap1k": [
+              53.1
+            ],
+            "06_remove-one-1k": [
+              54.5
+            ],
+            "07_create10k": [
+              860
+            ],
+            "08_create1k-after1k_x2": [
+              100.3
+            ],
+            "09_clear1k_x8": [
+              41.3
+            ]
+          }
+        },
+        {
+          "framework": "harpy",
+          "loadBefore": 8.87,
+          "loadAfter": 9.97,
+          "benchmarks": {
+            "01_run1k": [
+              84.6
+            ],
+            "02_replace1k": [
+              100.8
+            ],
+            "03_update10th1k_x16": [
+              43.7
+            ],
+            "04_select1k": [
+              7.9,
+              9.1,
+              11.4,
+              11.3,
+              12.7,
+              11.1,
+              10.6,
+              11.6,
+              8.6,
+              11,
+              9.7
+            ],
+            "05_swap1k": [
+              49.1
+            ],
+            "06_remove-one-1k": [
+              47.3
+            ],
+            "07_create10k": [
+              879.2
+            ],
+            "08_create1k-after1k_x2": [
+              85.5
+            ],
+            "09_clear1k_x8": [
+              35.7
+            ]
+          }
+        },
+        {
+          "framework": "solid",
+          "loadBefore": 9.97,
+          "loadAfter": 21.29,
+          "benchmarks": {
+            "01_run1k": [
+              85.4
+            ],
+            "02_replace1k": [
+              98.8
+            ],
+            "03_update10th1k_x16": [
+              41.2
+            ],
+            "04_select1k": [
+              10.2,
+              19.4,
+              26.4,
+              16.3,
+              9.9,
+              14.9,
+              12.4,
+              21.7,
+              17.1,
+              16.8,
+              32.2
+            ],
+            "05_swap1k": [
+              94.4
+            ],
+            "06_remove-one-1k": [
+              53.5
+            ],
+            "07_create10k": [
+              1002.9
+            ],
+            "08_create1k-after1k_x2": [
+              126.8
+            ],
+            "09_clear1k_x8": [
+              48.6
+            ]
+          }
+        },
+        {
+          "framework": "vue",
+          "loadBefore": 21.29,
+          "loadAfter": 14.91,
+          "benchmarks": {
+            "01_run1k": [
+              127.4
+            ],
+            "02_replace1k": [
+              110.9
+            ],
+            "03_update10th1k_x16": [
+              71.8
+            ],
+            "04_select1k": [
+              9.7,
+              12.7,
+              10.8,
+              11.4,
+              9.5,
+              11.5,
+              11.3,
+              8.6,
+              12.4,
+              8.4,
+              9.5
+            ],
+            "05_swap1k": [
+              43.8
+            ],
+            "06_remove-one-1k": [
+              42.5
+            ],
+            "07_create10k": [
+              875.3
+            ],
+            "08_create1k-after1k_x2": [
+              98.1
+            ],
+            "09_clear1k_x8": [
+              45.8
+            ]
+          }
+        },
+        {
+          "framework": "react-hooks",
+          "loadBefore": 14.91,
+          "loadAfter": 8.8,
+          "benchmarks": {
+            "01_run1k": [
+              81.9
+            ],
+            "02_replace1k": [
+              102.4
+            ],
+            "03_update10th1k_x16": [
+              45.4
+            ],
+            "04_select1k": [
+              13.6,
+              12.8,
+              11.3,
+              11.6,
+              11.5,
+              11.9,
+              11.8,
+              13.7,
+              11.8,
+              11.9,
+              14.2
+            ],
+            "05_swap1k": [
+              316.2
+            ],
+            "06_remove-one-1k": [
+              37.9
+            ],
+            "07_create10k": [
+              1008.3
+            ],
+            "08_create1k-after1k_x2": [
+              98.6
+            ],
+            "09_clear1k_x8": [
+              51.6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "svelte",
+        "harpy-before",
+        "solid",
+        "harpy",
+        "vue",
+        "react-hooks"
+      ],
+      "runs": [
+        {
+          "framework": "svelte",
+          "loadBefore": 8.8,
+          "loadAfter": 16.92,
+          "benchmarks": {
+            "01_run1k": [
+              81
+            ],
+            "02_replace1k": [
+              88.5
+            ],
+            "03_update10th1k_x16": [
+              34.6
+            ],
+            "04_select1k": [
+              13.8,
+              13.5,
+              10.3,
+              11.9,
+              10.4,
+              10.3,
+              11.1,
+              11.3,
+              10.3,
+              10.3,
+              14.9
+            ],
+            "05_swap1k": [
+              75.5
+            ],
+            "06_remove-one-1k": [
+              49.2
+            ],
+            "07_create10k": [
+              1182.9
+            ],
+            "08_create1k-after1k_x2": [
+              145.5
+            ],
+            "09_clear1k_x8": [
+              50.8
+            ]
+          }
+        },
+        {
+          "framework": "harpy-before",
+          "loadBefore": 16.92,
+          "loadAfter": 22.45,
+          "benchmarks": {
+            "01_run1k": [
+              142.6
+            ],
+            "02_replace1k": [
+              146.9
+            ],
+            "03_update10th1k_x16": [
+              44.9
+            ],
+            "04_select1k": [
+              11.8,
+              14.2,
+              9.3,
+              11.9,
+              28.6,
+              12.9,
+              13.5,
+              11.7,
+              11.3,
+              21,
+              14.1
+            ],
+            "05_swap1k": [
+              75.8
+            ],
+            "06_remove-one-1k": [
+              61.2
+            ],
+            "07_create10k": [
+              831.8
+            ],
+            "08_create1k-after1k_x2": [
+              82.7
+            ],
+            "09_clear1k_x8": [
+              36.3
+            ]
+          }
+        },
+        {
+          "framework": "solid",
+          "loadBefore": 22.45,
+          "loadAfter": 11.88,
+          "benchmarks": {
+            "01_run1k": [
+              78.9
+            ],
+            "02_replace1k": [
+              94.2
+            ],
+            "03_update10th1k_x16": [
+              36.8
+            ],
+            "04_select1k": [
+              9.9,
+              8.8,
+              11.5,
+              8.4,
+              7.8,
+              11.3,
+              7.6,
+              10,
+              7.9,
+              8.2,
+              8.4
+            ],
+            "05_swap1k": [
+              53.9
+            ],
+            "06_remove-one-1k": [
+              44.8
+            ],
+            "07_create10k": [
+              821.1
+            ],
+            "08_create1k-after1k_x2": [
+              95.9
+            ],
+            "09_clear1k_x8": [
+              40.7
+            ]
+          }
+        },
+        {
+          "framework": "harpy",
+          "loadBefore": 11.88,
+          "loadAfter": 6.54,
+          "benchmarks": {
+            "01_run1k": [
+              82.9
+            ],
+            "02_replace1k": [
+              102.7
+            ],
+            "03_update10th1k_x16": [
+              42.6
+            ],
+            "04_select1k": [
+              9.2,
+              8.4,
+              9.5,
+              9.1,
+              10.1,
+              8.2,
+              9.2,
+              7.9,
+              8.8,
+              8.5,
+              9
+            ],
+            "05_swap1k": [
+              45.5
+            ],
+            "06_remove-one-1k": [
+              37.5
+            ],
+            "07_create10k": [
+              801.1
+            ],
+            "08_create1k-after1k_x2": [
+              86.7
+            ],
+            "09_clear1k_x8": [
+              37.4
+            ]
+          }
+        },
+        {
+          "framework": "vue",
+          "loadBefore": 6.54,
+          "loadAfter": 4.2,
+          "benchmarks": {
+            "01_run1k": [
+              90.1
+            ],
+            "02_replace1k": [
+              90.9
+            ],
+            "03_update10th1k_x16": [
+              37.9
+            ],
+            "04_select1k": [
+              8.2,
+              7.8,
+              8.7,
+              8.8,
+              9.9,
+              8.6,
+              8.7,
+              8,
+              8.2,
+              10.8,
+              11.5
+            ],
+            "05_swap1k": [
+              50.5
+            ],
+            "06_remove-one-1k": [
+              41.5
+            ],
+            "07_create10k": [
+              894.6
+            ],
+            "08_create1k-after1k_x2": [
+              99.8
+            ],
+            "09_clear1k_x8": [
+              46.2
+            ]
+          }
+        },
+        {
+          "framework": "react-hooks",
+          "loadBefore": 4.2,
+          "loadAfter": 4.77,
+          "benchmarks": {
+            "01_run1k": [
+              85.6
+            ],
+            "02_replace1k": [
+              106.6
+            ],
+            "03_update10th1k_x16": [
+              43.2
+            ],
+            "04_select1k": [
+              11.3,
+              12,
+              11.3,
+              17.1,
+              11.8,
+              14.1,
+              12.8,
+              11.6,
+              15,
+              16.9,
+              15.5
+            ],
+            "05_swap1k": [
+              357.7
+            ],
+            "06_remove-one-1k": [
+              57.2
+            ],
+            "07_create10k": [
+              1035.4
+            ],
+            "08_create1k-after1k_x2": [
+              94.3
+            ],
+            "09_clear1k_x8": [
+              54.8
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

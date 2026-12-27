@@ -130,6 +130,7 @@ defineHost({
     presetTrigger: ({ api, item }) => api["getPresetTriggerProps"]({ value: presetValue(item["value"] as string) }),
   },
   text: { rangeText },
+  form: { values: ["value", "focusedValue"], controls: ["input"] },
   fill: {
     table: fillTable,
     monthSelect: ({ api }) => options(api["getMonths"]()),

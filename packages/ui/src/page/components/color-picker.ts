@@ -16,7 +16,7 @@ defineHost({
   definition,
   machine,
   connect,
-  conversions: { value: { toMachine: parse, toPlain: toHex } },
+  conversions: { value: { toMachine: (color: string) => parse(color), toPlain: toHex } },
   parts: {
     swatch: swatchPart("getSwatchProps"),
     swatchIndicator: swatchPart("getSwatchIndicatorProps"),
@@ -24,6 +24,13 @@ defineHost({
     hiddenInput: ({ api, host: { machine: { service } } }) => ({
       type: "hidden", name: service.prop("name"), disabled: service.prop("disabled"), value: toHex(api["value"]),
     }),
+  },
+  form: {
+    values: ["value"],
+    // The person may have changed the format, which is not a part of the value.
+    firstValue: (_, first: Color, { context }) => first.toFormat(context.get("format")),
+    controls: [],
+    buttons: ["trigger"],
   },
   text: {
     valueText: ({ api }) => api["valueAsString"],

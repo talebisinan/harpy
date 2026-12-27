@@ -19,6 +19,7 @@ New here? Read these in order:
 | [Sign-in and permissions](sign-in.md) | Connecting your sign-in, private state, and who can do what |
 | [AI agents](agents.md) | What agents can see and do, through MCP and WebMCP |
 | [UI components](components.md) | Dialogs, menus, tabs and more, with an optional style |
+| [UI components compared](ui-comparison.md) | `@harpy/ui` next to React Aria, Radix and Ark UI, and what it lacks |
 | [Development and builds](apps.md) | Existing projects, reload on save, production builds and your own server |
 | [Multiple servers](several-servers.md) | Sharing state through PostgreSQL |
 | [Debugging](debugging.md) | A list of every action and what it changed |

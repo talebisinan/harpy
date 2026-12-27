@@ -1,0 +1,424 @@
+{
+  "format": 2,
+  "commit": "b1b9f732a174c03f5bc9ecc8b1aeec89ff04b144",
+  "machine": "AMD Ryzen 9 7900X3D 12-Core Processor, 24 threads, 62 GB, Linux 7.3.6",
+  "browser": "Chromium 156.0.8078.159 built on Debian GNU/Linux 12 (bookworm) (--no-sandbox)",
+  "sittings": [
+    {
+      "date": "2026-12-27T17:55:49.371Z",
+      "command": "bun benchmarks/js-framework-benchmark/measure.ts --frameworks harpy-tagged,harpy-tagged-before --iterations 1 --rounds 4 --out run2.json"
+    }
+  ],
+  "iterations": 1,
+  "benchmarks": [
+    "01_run1k",
+    "02_replace1k",
+    "03_update10th1k_x16",
+    "04_select1k",
+    "05_swap1k",
+    "06_remove-one-1k",
+    "07_create10k",
+    "08_create1k-after1k_x2",
+    "09_clear1k_x8"
+  ],
+  "frameworks": {
+    "harpy-tagged": {
+      "version": "0.0.0",
+      "build": "742a24c5a2a59a40"
+    },
+    "harpy-tagged-before": {
+      "version": "0.0.0",
+      "build": "7651d7b0ac9bf8ab"
+    }
+  },
+  "rounds": [
+    {
+      "sitting": 0,
+      "order": [
+        "harpy-tagged",
+        "harpy-tagged-before"
+      ],
+      "runs": [
+        {
+          "framework": "harpy-tagged",
+          "loadBefore": 2.29,
+          "loadAfter": 1.84,
+          "benchmarks": {
+            "01_run1k": [
+              127.9
+            ],
+            "02_replace1k": [
+              144.3
+            ],
+            "03_update10th1k_x16": [
+              51.9
+            ],
+            "04_select1k": [
+              9.7,
+              10.4,
+              10,
+              12.1,
+              13,
+              9.9,
+              9.6,
+              9.8,
+              10.2,
+              12.8,
+              10.8
+            ],
+            "05_swap1k": [
+              56.1
+            ],
+            "06_remove-one-1k": [
+              54
+            ],
+            "07_create10k": [
+              1372.6
+            ],
+            "08_create1k-after1k_x2": [
+              136.9
+            ],
+            "09_clear1k_x8": [
+              61.3
+            ]
+          }
+        },
+        {
+          "framework": "harpy-tagged-before",
+          "loadBefore": 1.84,
+          "loadAfter": 1.63,
+          "benchmarks": {
+            "01_run1k": [
+              136.2
+            ],
+            "02_replace1k": [
+              142.4
+            ],
+            "03_update10th1k_x16": [
+              86.8
+            ],
+            "04_select1k": [
+              10.5,
+              10,
+              10,
+              10.4,
+              10.6,
+              11.3,
+              10.1,
+              10.7,
+              9.9,
+              9.4,
+              10.5
+            ],
+            "05_swap1k": [
+              57.5
+            ],
+            "06_remove-one-1k": [
+              53.5
+            ],
+            "07_create10k": [
+              1384.4
+            ],
+            "08_create1k-after1k_x2": [
+              138.6
+            ],
+            "09_clear1k_x8": [
+              62.7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "harpy-tagged",
+        "harpy-tagged-before"
+      ],
+      "runs": [
+        {
+          "framework": "harpy-tagged",
+          "loadBefore": 1.63,
+          "loadAfter": 1.86,
+          "benchmarks": {
+            "01_run1k": [
+              133.8
+            ],
+            "02_replace1k": [
+              137.5
+            ],
+            "03_update10th1k_x16": [
+              77.6
+            ],
+            "04_select1k": [
+              10.2,
+              10.5,
+              10.7,
+              10.4,
+              10,
+              9.8,
+              10.7,
+              10.8,
+              10.1,
+              10.3,
+              10.6
+            ],
+            "05_swap1k": [
+              61.3
+            ],
+            "06_remove-one-1k": [
+              53.4
+            ],
+            "07_create10k": [
+              1337.6
+            ],
+            "08_create1k-after1k_x2": [
+              152.7
+            ],
+            "09_clear1k_x8": [
+              77.4
+            ]
+          }
+        },
+        {
+          "framework": "harpy-tagged-before",
+          "loadBefore": 1.86,
+          "loadAfter": 1.67,
+          "benchmarks": {
+            "01_run1k": [
+              133.6
+            ],
+            "02_replace1k": [
+              141.4
+            ],
+            "03_update10th1k_x16": [
+              45.9
+            ],
+            "04_select1k": [
+              11.9,
+              9.9,
+              11,
+              10.5,
+              11.9,
+              11.7,
+              10.5,
+              10.3,
+              10.6,
+              10.7,
+              10.7
+            ],
+            "05_swap1k": [
+              57
+            ],
+            "06_remove-one-1k": [
+              50.6
+            ],
+            "07_create10k": [
+              1399.4
+            ],
+            "08_create1k-after1k_x2": [
+              144.6
+            ],
+            "09_clear1k_x8": [
+              70.6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "harpy-tagged-before",
+        "harpy-tagged"
+      ],
+      "runs": [
+        {
+          "framework": "harpy-tagged-before",
+          "loadBefore": 1.67,
+          "loadAfter": 2.1,
+          "benchmarks": {
+            "01_run1k": [
+              137.3
+            ],
+            "02_replace1k": [
+              144.6
+            ],
+            "03_update10th1k_x16": [
+              100.8
+            ],
+            "04_select1k": [
+              10,
+              10.3,
+              10.9,
+              9.8,
+              13.3,
+              11,
+              10.1,
+              10.2,
+              10.7,
+              11.8,
+              9.9
+            ],
+            "05_swap1k": [
+              59.1
+            ],
+            "06_remove-one-1k": [
+              51
+            ],
+            "07_create10k": [
+              1403.7
+            ],
+            "08_create1k-after1k_x2": [
+              140.8
+            ],
+            "09_clear1k_x8": [
+              75.3
+            ]
+          }
+        },
+        {
+          "framework": "harpy-tagged",
+          "loadBefore": 2.1,
+          "loadAfter": 1.23,
+          "benchmarks": {
+            "01_run1k": [
+              130.2
+            ],
+            "02_replace1k": [
+              147.8
+            ],
+            "03_update10th1k_x16": [
+              89.5
+            ],
+            "04_select1k": [
+              10.4,
+              11.5,
+              10.8,
+              9.3,
+              9.2,
+              9.3,
+              9.5,
+              9.7,
+              9.7,
+              9.1,
+              10.5
+            ],
+            "05_swap1k": [
+              51.9
+            ],
+            "06_remove-one-1k": [
+              48.5
+            ],
+            "07_create10k": [
+              1302.8
+            ],
+            "08_create1k-after1k_x2": [
+              164.1
+            ],
+            "09_clear1k_x8": [
+              71.1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sitting": 0,
+      "order": [
+        "harpy-tagged",
+        "harpy-tagged-before"
+      ],
+      "runs": [
+        {
+          "framework": "harpy-tagged",
+          "loadBefore": 1.23,
+          "loadAfter": 3.27,
+          "benchmarks": {
+            "01_run1k": [
+              131.2
+            ],
+            "02_replace1k": [
+              138.3
+            ],
+            "03_update10th1k_x16": [
+              101.7
+            ],
+            "04_select1k": [
+              10.3,
+              10.3,
+              9.5,
+              9.4,
+              9.1,
+              10.1,
+              15,
+              10.2,
+              9.7,
+              10.3,
+              10.1
+            ],
+            "05_swap1k": [
+              48.7
+            ],
+            "06_remove-one-1k": [
+              58
+            ],
+            "07_create10k": [
+              1333.4
+            ],
+            "08_create1k-after1k_x2": [
+              133.5
+            ],
+            "09_clear1k_x8": [
+              60.9
+            ]
+          }
+        },
+        {
+          "framework": "harpy-tagged-before",
+          "loadBefore": 3.27,
+          "loadAfter": 1.72,
+          "benchmarks": {
+            "01_run1k": [
+              134.2
+            ],
+            "02_replace1k": [
+              144
+            ],
+            "03_update10th1k_x16": [
+              92.4
+            ],
+            "04_select1k": [
+              9.7,
+              9.9,
+              10.3,
+              10.7,
+              9.2,
+              9.7,
+              10,
+              9.5,
+              10.7,
+              10.7,
+              10
+            ],
+            "05_swap1k": [
+              50.8
+            ],
+            "06_remove-one-1k": [
+              49.5
+            ],
+            "07_create10k": [
+              1362
+            ],
+            "08_create1k-after1k_x2": [
+              138.1
+            ],
+            "09_clear1k_x8": [
+              56.2
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

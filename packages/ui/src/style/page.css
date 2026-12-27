@@ -45,7 +45,10 @@
     mask: var(--ui-icon) center / contain no-repeat;
   }
   @media (forced-colors: active) {
-    [data-icon]::before, [data-part]:empty::before, [data-part="trigger-item"]::after { background: CanvasText; forced-color-adjust: none; }
+    /* A busy one is a spinner, not an icon. Its colors are in buttons.css. */
+    [data-icon]:where(:not([data-busy]))::before, [data-part]:where(:not([data-busy])):empty::before, [data-part="trigger-item"]::after { background: CanvasText; forced-color-adjust: none; }
+    :is(:disabled, [data-disabled], [aria-disabled="true"]):is([data-icon], [data-part]):where(:not([data-busy]))::before, :is(:disabled, [data-disabled]) > [data-part]:where(:not([data-busy])):empty::before { background: GrayText; }
+    :where(kbd, pre) { border: 1px solid CanvasText; }
   }
 
   /* The names of the icons are in icons.css. An indicator has one by itself. */

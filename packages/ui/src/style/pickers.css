@@ -34,4 +34,26 @@
     &[data-part="swatch"] { display: block; width: 1.25rem; height: 1.25rem; border-radius: calc(var(--ui-radius) * .5); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); [data-part="swatch-trigger"] & { width: 1.75rem; height: 1.75rem; } }
     &[data-part="swatch-indicator"] { position: absolute; color: #fff; filter: drop-shadow(0 0 1px #000); }
   }
+
+  @media (forced-colors: active) {
+    [data-scope="date-picker"][data-part="table-cell-trigger"] {
+      /* The edge is always there, so that a day does not move when it gets one. */
+      border: 3px solid Canvas;
+      &:hover { border: 3px dotted CanvasText; }
+      &[data-today] { text-decoration: underline 2px; text-underline-offset: .25em; }
+      &:is([data-disabled], [data-unavailable]) { color: GrayText; text-decoration: line-through; }
+      &:is([data-in-range], [data-in-hover-range]) { border-block: 3px solid Highlight; border-inline-color: Canvas; }
+      /* Not chosen yet */
+      &[data-in-hover-range]:not([data-in-range]) { border-block-style: dashed; }
+      &:is([data-selected]:not([data-in-range]), [data-range-start], [data-range-end]) { border: 3px solid Highlight; outline: 1px solid Highlight; outline-offset: -5px; }
+      &:focus-visible { outline: 2px solid CanvasText; outline-offset: 1px; }
+    }
+    /* Here the color itself is what is shown. */
+    [data-scope="color-picker"] {
+      &:is([data-part="area-background"], [data-part="channel-slider-track"], [data-part="transparency-grid"], [data-part="swatch"], [data-part="area-thumb"], [data-part="channel-slider-thumb"], [data-part="swatch-indicator"]) { forced-color-adjust: none; }
+      &:is([data-part="area-background"], [data-part="channel-slider-track"], [data-part="swatch"]) { border: 1px solid CanvasText; }
+      &[data-part="swatch-indicator"]::before { background: #fff; }
+      &[data-part="swatch-trigger"] { border: 2px solid Canvas; &[data-state="checked"] { border-color: Highlight; } }
+    }
+  }
 }

@@ -73,4 +73,27 @@
       :not([data-tone]) > &[data-state="on"] { background: var(--ui-selected); }
     }
   }
+
+  @media (forced-colors: active) {
+    :where(
+      [data-ui="button"], [data-ui="layout-back"], button:not([data-ui], [data-scope]),
+      [data-part$="trigger"]:not([data-ui]), [data-scope="toggle"][data-part="root"]:not([data-ui])
+    ) {
+      &:is(:disabled, [aria-disabled="true"], [data-disabled]) { border-color: GrayText; color: GrayText; }
+      /* The gap of the spinner, as a color of its own: a transparent side would be painted like the others. */
+      &[data-busy]::before { border-color: ButtonText; border-right-color: ButtonFace; }
+      &[data-busy]:is(:disabled, [aria-disabled="true"], [data-disabled])::before { border-color: GrayText; border-right-color: ButtonFace; }
+    }
+    /* Pressed: a thick edge. The padding gives way, so that nothing moves. */
+    :is([data-ui="button"], button:not([data-ui], [data-scope]), [data-scope="toggle"][data-part="root"]):is([aria-pressed="true"], [data-state="on"]) {
+      border: 3px solid Highlight; padding-inline: calc(1rem - 2px);
+      &[data-size="small"] { padding-inline: calc(.75rem - 2px); }
+      &:empty { padding: 0; }
+    }
+    [data-scope="toggle-group"][data-part="item"] {
+      border: 1px solid ButtonBorder;
+      &[data-state="on"] { border: 3px solid Highlight; padding-inline: calc(.85rem - 2px); }
+      &[data-disabled] { border-color: GrayText; color: GrayText; }
+    }
+  }
 }

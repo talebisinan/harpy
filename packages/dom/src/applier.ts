@@ -99,7 +99,7 @@ class DomPatches implements PatchHandler, Owner {
   createCopy(id: NodeId, templateId: TemplateId): void {
     const template = this.#templates.get(templateId);
     if (template === undefined) throw new Error(`Patch refers to unknown template ${templateId}`);
-    const copy = this.#hold(id, template.createCopy(), template);
+    const copy = this.#remember(template.createCopy(this, blockOf(id)));
     if (template.isActive) copy.keepSlots();
     if (template.needsListeners) addOwnListeners(copy, template);
   }
@@ -147,7 +147,7 @@ class DomPatches implements PatchHandler, Owner {
   }
 
   setText(id: NodeId, text: string): void {
-    (this.#node(id) as Text).data = text;
+    this.#copy(id).setText(slotOf(id), text);
   }
 
   setAttribute(id: NodeId, name: string, value: string): void {
@@ -193,7 +193,10 @@ class DomPatches implements PatchHandler, Owner {
   }
 
   #hold(id: NodeId, node: Node, template: Template | null): Copy {
-    const copy = new Copy(this, blockOf(id), node, template);
+    return this.#remember(new Copy(this, blockOf(id), node, template));
+  }
+
+  #remember(copy: Copy): Copy {
     this.#copies.set(copy.block, copy);
     this.#latest = copy;
     return copy;

@@ -151,7 +151,7 @@ export const combobox = define<Zag.ComboboxProps>()({
   state: { value: "onValueChange", inputValue: "onInputValueChange", open: "onOpenChange" },
   options: [
     ...FORM, "filter", "multiple", "closeOnSelect", "openOnClick", "allowCustomValue", "inputBehavior",
-    "selectionBehavior", "loopFocus", "placeholder", "positioning", "loading",
+    "selectionBehavior", "loopFocus", "placeholder", "positioning", "loading", "formValue",
   ],
   events: ["onHighlightChange"],
   topLayer: ["positioner"],
@@ -244,7 +244,7 @@ export const editable = define<Zag.EditableProps>()({
 
 export const field = define<Zag.FieldProps>()({
   scope: "field",
-  summary: "Connects a native input, textarea or select with its label, description and error.",
+  summary: "Connects a control with its label, description and error: a native input, textarea or select as Control, or another component such as Select.",
   parts: {
     root: part("div"),
     label: part("label"),
@@ -363,7 +363,7 @@ export const numberInput = define<Zag.NumberInputProps>()({
     scrubber: part("div"),
   },
   state: VALUE,
-  options: [...FORM, "min", "max", "step", "largeStep", "smallStep", "allowMouseWheel", "clampValueOnBlur", "allowOverflow", "formatOptions", "locale"],
+  options: [...FORM, "min", "max", "step", "largeStep", "smallStep", "allowMouseWheel", "clampValueOnBlur", "allowOverflow", "formatOptions", "locale", "valueFormat"],
   events: ["onValueInvalid", "onValueCommit"],
 });
 

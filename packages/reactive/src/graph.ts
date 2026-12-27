@@ -343,6 +343,10 @@ export abstract class Watcher extends Computation implements Task {
     super.dispose();
     this.#scope?.dispose();
   }
+
+  forget(): void {
+    this.#scope?.forget();
+  }
 }
 
 class FunctionWatcher extends Watcher {

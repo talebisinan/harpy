@@ -1,3 +1,4 @@
+import { Copy, type Owner } from "./copy.ts";
 import { isShared } from "./listeners.ts";
 import type { Namespace, TemplateElement, TemplateNode } from "@harpy/protocol";
 
@@ -12,6 +13,13 @@ const ACTIVE = /-|^(audio|embed|object|video)$/;
 
 /** How to get from the outermost node to a slot: which child to enter on each level. */
 type Path = readonly number[];
+
+/** A text of the model that was written for a copy, and for which one. 0 means that it is empty again. */
+interface ModelText {
+  readonly slot: number;
+  readonly node: Text;
+  copy: number;
+}
 
 /** Produces copies of one piece of UI. Cloning a finished one is much faster than building each anew. */
 export class Template {
@@ -28,6 +36,9 @@ export class Template {
   readonly #paths: readonly Path[];
   #copies = 0;
   #model: Node | null = null;
+  /** The latest copy, as long as it has no node of its own. */
+  #waiting: Copy | null = null;
+  readonly #texts: ModelText[] = [];
 
   constructor(document: Document, root: TemplateElement) {
     this.#document = document;
@@ -52,11 +63,40 @@ export class Template {
     this.isActive = isActive;
   }
 
-  createCopy(): Node {
+  createCopy(owner: Owner, block: number): Copy {
+    // The one before has to be cloned before the model is written for this one.
+    this.#waiting?.clone();
     // Much UI is shown once, and then a model would be wasted work.
-    if (this.#copies++ === 0 || this.isActive) return this.#build(this.#root);
-    this.#model ??= this.#build(this.#root);
-    return this.#model.cloneNode(true);
+    if (this.#copies++ === 0 || this.isActive) return new Copy(owner, block, this.#build(this.#root), this);
+    return (this.#waiting = new Copy(owner, block, null, this));
+  }
+
+  /** Writes a text for the latest copy into the model, which saves finding it in the clone. */
+  writeModel(slot: number, text: string): void {
+    let written: ModelText | undefined;
+    for (let i = 0; i < this.#texts.length && written === undefined; i++) {
+      if (this.#texts[i]!.slot === slot) written = this.#texts[i];
+    }
+    if (written === undefined) {
+      const node = this.findSlot((this.#model ??= this.#build(this.#root)), slot) as Text;
+      this.#texts.push((written = { slot, node, copy: 0 }));
+    }
+    written.node.data = text;
+    written.copy = this.#copies;
+  }
+
+  /** The node of the latest copy. */
+  cloneModel(): Node {
+    this.#waiting = null;
+    const model = (this.#model ??= this.#build(this.#root));
+    for (let i = 0; i < this.#texts.length; i++) {
+      const written = this.#texts[i]!;
+      if (written.copy === 0 || written.copy === this.#copies) continue;
+      // Left over from a copy before. This one was given no text here.
+      written.node.data = "";
+      written.copy = 0;
+    }
+    return model.cloneNode(true);
   }
 
   /** Finds a slot in a copy to which nothing was added yet. */

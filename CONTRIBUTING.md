@@ -14,8 +14,17 @@ bun benchmarks/routes/measure.ts
 bun benchmarks/long-list/measure.ts
 bun benchmarks/replace-all/measure.ts
 bun benchmarks/replace-all/memory.ts   # Linux and Google Chrome only
-bun benchmarks/js-framework-benchmark/build.ts <checkout of js-framework-benchmark>
+bun benchmarks/js-framework-benchmark/setup.ts   # once: clones js-framework-benchmark and builds harpy and the other libraries
+bun benchmarks/js-framework-benchmark/summary.ts <results file>   # medians, and the ratio of harpy to the others
 ```
+
+This one command guards against slowdowns. It builds harpy, measures it beside four other libraries and fails when harpy has become slower relative to them, so a busy computer does not count as a slowdown:
+
+```sh
+bun benchmarks/js-framework-benchmark/build.ts node_modules/.cache/harpy-bench/js-framework-benchmark && bun benchmarks/js-framework-benchmark/measure.ts --frameworks harpy,solid,svelte,vue,react-hooks --iterations 1 --rounds 6 --out /tmp/harpy-now.json && bun benchmarks/js-framework-benchmark/compare.ts /tmp/harpy-now.json
+```
+
+It takes about half an hour. On a busy computer 6 rounds can fail by chance: if the printed interval of the change reaches below the limit, run it again with `--rounds 12`, which continues the file. When it was cut off, the same command continues it; delete `/tmp/harpy-now.json` after changing harpy. The saved results it compares with are in `benchmarks/js-framework-benchmark/results.json`. It was measured with `--iterations 1`, so the command above uses that too. Replace it with the file of a measurement of a harpy you accept, and again after a new computer, kernel or browser. To measure an old and a new harpy in the same session, build the old one with `build.ts <checkout> -before` and add `harpy-before` to `--frameworks`.
 
 After running benchmarks, put the results in [docs/benchmarks.md](docs/benchmarks.md) with the machine, browser and date.
 

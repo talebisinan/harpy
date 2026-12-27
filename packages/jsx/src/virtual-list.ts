@@ -207,6 +207,13 @@ export class RowGroups implements Region, Owned {
     }
   }
 
+  forget(): void {
+    this.#sections.length = 0;
+    this.#near.clear();
+    this.#expected = [];
+    this.#rows = [];
+  }
+
   get #keepsNearbyOnly(): boolean {
     return this.#renderer.keepsNearbyOnly || this.#isHuge || isSource(this.#rows);
   }

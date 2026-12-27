@@ -9,7 +9,8 @@ export interface Region {
 
 /** The ids of all nodes in `spans`, in document order. */
 export function nodesIn(spans: readonly Span[], found: NodeId[] = []): NodeId[] {
-  for (const span of spans) {
+  for (let i = 0; i < spans.length; i++) {
+    const span = spans[i]!;
     if (typeof span === "number") found.push(span);
     else nodesIn(span.spans, found);
   }

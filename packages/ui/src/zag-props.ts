@@ -12,7 +12,6 @@ export type { Props as HoverCardProps } from "@zag-js/hover-card";
 export type { Props as ListboxProps } from "@zag-js/listbox";
 export type { Props as MenuProps } from "@zag-js/menu";
 export type { Props as NavigationMenuProps } from "@zag-js/navigation-menu";
-export type { Props as NumberInputProps } from "@zag-js/number-input";
 export type { Props as PaginationProps } from "@zag-js/pagination";
 export type { Props as PasswordInputProps } from "@zag-js/password-input";
 export type { Props as PinInputProps } from "@zag-js/pin-input";
@@ -35,6 +34,7 @@ import type { Props as ZagColorPickerProps } from "@zag-js/color-picker";
 import type { Props as ZagComboboxProps } from "@zag-js/combobox";
 import type { DateView, Props as ZagDatePickerProps } from "@zag-js/date-picker";
 import type { FileError, Props as ZagFileUploadProps } from "@zag-js/file-upload";
+import type { Props as ZagNumberInputProps } from "@zag-js/number-input";
 import type { Props as ZagToggleProps } from "@zag-js/toggle";
 import type { Props as ZagTreeViewProps } from "@zag-js/tree-view";
 
@@ -52,6 +52,13 @@ export type ColorPickerProps = Replace<ZagColorPickerProps, {
 export interface ComboboxProps extends ZagComboboxProps {
   /** How the page narrows down the options while the person types. Use "none" to do it in the feature. */
   filter?: "contains" | "startsWith" | "none";
+  /** Whether a form gets the text of the choice or its value. With `multiple` it is the values unless you ask for the text. */
+  formValue?: "text" | "value";
+}
+
+export interface NumberInputProps extends ZagNumberInputProps {
+  /** Whether `value` and what a form gets are the text that is shown or a plain number such as "1234.5". */
+  valueFormat?: "text" | "number";
 }
 
 export interface ToggleProps extends Omit<ZagToggleProps, "onPressedChange"> {

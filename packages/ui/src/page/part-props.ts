@@ -45,6 +45,30 @@ export class PartProps {
     if (isPrimary) this.#setHidden(element, next["hidden"] === true, previous["hidden"] as boolean | undefined);
   }
 
+  /** Whether an attribute of the element comes from the feature or from another component. */
+  isFromElsewhere(element: HTMLElement, name: string): boolean {
+    return element.hasAttribute(name) && this.#applied.get(element)?.props[name] === undefined;
+  }
+
+  /** The next `apply` writes what fields contain even if it is the same as before, because a person or the browser may have changed it. */
+  distrustFields(): void {
+    for (const applied of this.#applied.values()) {
+      const { value: _, checked: __, ...others } = applied.props;
+      applied.props = others;
+    }
+  }
+
+  /** Lets a reset by the browser end with what the fields show now. */
+  keepFields(): void {
+    for (const [element, { props }] of this.#applied) {
+      if (element instanceof HTMLSelectElement) for (const option of element.options) option.defaultSelected = option.selected;
+      if (!(element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement)) continue;
+      if ("checked" in props) (element as HTMLInputElement).defaultChecked = (element as HTMLInputElement).checked;
+      // The value of a checkbox is what it sends, not what it shows.
+      else if ("value" in props) element.defaultValue = element.value;
+    }
+  }
+
   /** Forgets elements that are no longer parts. */
   keepOnly(elements: ReadonlySet<HTMLElement>): void {
     for (const element of this.#applied.keys()) if (!elements.has(element)) this.#release(element);

@@ -12,6 +12,14 @@ export interface ElementNode {
   readonly manyChildren: boolean;
 }
 
+/** An element whose fixed parts a build wrote only once. */
+export interface PreparedNode {
+  readonly kind: "prepared";
+  /** The fixed parts. Where a child or prop differs between copies, it is the number of its value. */
+  readonly form: ElementNode;
+  readonly values: readonly unknown[];
+}
+
 export interface ComponentNode {
   readonly kind: "component";
   readonly component: Component<any>;
@@ -47,7 +55,7 @@ export interface GuardedNode {
 }
 
 /** A description of UI. Nothing is created until a renderer mounts it. */
-export type JsxNode = ElementNode | ComponentNode | ListNode | VirtualListNode | KeptNode | GuardedNode;
+export type JsxNode = ElementNode | PreparedNode | ComponentNode | ListNode | VirtualListNode | KeptNode | GuardedNode;
 
 /** Anything that can appear between tags. A function makes that spot live. */
 export type Child =

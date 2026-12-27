@@ -40,13 +40,17 @@ function branchAround(element: HTMLElement, branches: ReadonlySet<HTMLElement>):
   return around;
 }
 
-const latest = new WeakMap<HTMLElement, { key: string; props: Props }>();
+const latest = new WeakMap<HTMLElement, { children: TreeEntry[]; key: string; props: Props }>();
 
 function inspect(host: BehaviorHost): Props {
-  const children = readTree(host);
-  const key = JSON.stringify(children);
+  const children = host.read(readTree, host.element);
   const known = latest.get(host.element);
-  if (known?.key === key) return known.props;
+  if (known?.children === children) return known.props;
+  const key = JSON.stringify(children);
+  if (known?.key === key) {
+    latest.set(host.element, { ...known, children });
+    return known.props;
+  }
   const props = {
     collection: collection<TreeEntry>({
       nodeToValue: ({ value }) => value,
@@ -54,7 +58,7 @@ function inspect(host: BehaviorHost): Props {
       rootNode: { value: "", label: "", disabled: false, children },
     }),
   };
-  latest.set(host.element, { key, props });
+  latest.set(host.element, { children, key, props });
   return props;
 }
 
@@ -68,20 +72,22 @@ const PLAIN_PARTS = [
 ];
 
 const checkboxIn = (entry: Element): HTMLElement | null => entry.querySelector("[data-part=node-checkbox]");
+const ownCheckbox = (_: BehaviorHost, entry: Element): HTMLElement | null => checkboxIn(entry);
 /** An entry says itself whether it is checked, because the focus is on the entry and never on its checkbox. */
-const checkedState = (api: Api, entry: Element, item: ItemProps): Props =>
-  (checkboxIn(entry) === null ? {} : { "aria-checked": nodePart("getNodeCheckboxProps")({ api, item })["aria-checked"] });
+const checkedState = ({ api, item, host }: PartContext, entry: Element): Props =>
+  (host.read(ownCheckbox, entry) === null ? {} : { "aria-checked": nodePart("getNodeCheckboxProps")({ api, item })["aria-checked"] });
 
 /**
  * The part of a branch that takes the focus is the tree item. In Zag.js that is
  * the element around it, so a screen reader would only announce a button.
  */
-function branchControl({ api, item, element }: PartContext): Props {
+function branchControl(context: PartContext): Props {
+  const { api, item, element } = context;
   const branch = nodePart("getBranchProps")({ api, item });
   return {
     ...nodePart("getBranchControlProps")({ api, item }),
     ...Object.fromEntries(["role", "aria-level", "aria-selected", "aria-expanded", "aria-disabled"].map(name => [name, branch[name]])),
-    ...checkedState(api, element, item),
+    ...checkedState(context, element),
   };
 }
 
@@ -117,7 +123,7 @@ defineHost({
     tree,
     branch,
     branchControl,
-    item: ({ api, item, element }) => ({ ...nodePart("getItemProps")({ api, item }), ...checkedState(api, element, item) }),
+    item: context => ({ ...nodePart("getItemProps")(context), ...checkedState(context, context.element) }),
     nodeCheckbox: context => {
       const { role: _, tabindex: __, "aria-label": ___, "aria-checked": ____, ...props } = nodePart("getNodeCheckboxProps")(context);
       return { ...props, "aria-hidden": true };

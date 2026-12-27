@@ -86,6 +86,22 @@ export const ADDED_OPTIONS: Record<string, Described> = {
       defaultValue: '"contains"',
     },
     loading: flag("Whether options are still on their way. Screen readers hear about it."),
+    formValue: {
+      type: '"text" | "value"',
+      description: "What a form gets: the text of the chosen option, such as \"Germany\", or its value, such as \"de\". "
+        + "With multiple, a form gets one entry per choice, and it is the value unless you ask for the text. "
+        + "Where allowCustomValue lets people write something of their own, a form gets what they wrote, with multiple as one more entry.",
+      defaultValue: '"text", or "value" with multiple',
+    },
+  },
+  "number-input": {
+    valueFormat: {
+      type: '"text" | "number"',
+      description: "How value, the handlers and a form write the number. \"text\" is what the field shows, such as \"1.234,50 €\", so a start value is read as people write it in that locale. "
+        + "\"number\" is a plain number such as \"1234.5\", whatever locale and formatOptions make of it on the screen. Use it whenever a program reads the number. "
+        + "To show numbers as in the locale without any other wish, set formatOptions to {}.",
+      defaultValue: '"text"',
+    },
   },
   "date-picker": {
     value: { type: "string[]", description: "The chosen dates, such as [\"2026-12-24\"]. A range has two. A form gets them separated by commas." },
@@ -112,7 +128,7 @@ export const ADDED_OPTIONS: Record<string, Described> = {
     },
   },
   field: {
-    invalid: flag("Shows the ErrorMessage and marks the control."),
+    invalid: flag("Shows the ErrorMessage and marks the control. Like the next three, it also counts for a component inside, such as a Select, unless that has an option of its own."),
     disabled: flag("Whether the control is disabled."),
     readOnly: flag("Whether the control can only be read."),
     required: flag("Whether the control must be filled in."),

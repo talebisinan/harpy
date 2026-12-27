@@ -1,6 +1,7 @@
 import { createMachine } from "@zag-js/core";
 import { field as definition } from "../../definitions.ts";
-import type { Props } from "../behavior.ts";
+import type { PartContext, Props } from "../behavior.ts";
+import { addField, controlsOf, tellMembers } from "../form.ts";
 import { defineHost } from "../host.ts";
 
 const machine = createMachine<any>({
@@ -35,4 +36,16 @@ function connect({ prop, scope }: any): Record<string, () => Props> {
   };
 }
 
-defineHost({ definition, machine, connect });
+/** Leads to the component in the Field if there is no Control. */
+function label({ api, host }: PartContext): Props {
+  const props = api["getLabelProps"]() as Props;
+  const component = host.partsNamed("control").length > 0 ? undefined : controlsOf(host)[0];
+  if (component === undefined) return props;
+  const target = component.focusTarget;
+  // The browser would press a button, which opens a list or a window, and choose a radio button.
+  const isField = target instanceof HTMLInputElement && target.type !== "radio";
+  // Looked up at the click: what is disabled now has nothing to focus, and an Editable changes what it shows.
+  return { ...props, for: isField ? target.id : undefined, onclick: () => component.focusTarget?.focus() };
+}
+
+defineHost({ definition, machine, connect, parts: { label }, connected: addField, refreshed: tellMembers });

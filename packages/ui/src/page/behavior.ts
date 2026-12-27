@@ -20,17 +20,43 @@ export interface BehaviorHost {
   readonly element: HTMLElement;
   readonly machine: { readonly service: any };
   readonly api: Api;
+  /** What the feature has set, and what comes from a Field or fieldset around it. */
+  readonly options: ItemProps;
   /** The parts with this name, in document order. */
   partsNamed(name: string): readonly HTMLElement[];
   itemOf(part: HTMLElement): ItemProps;
+  /** The parts with this name that are `element` or inside it, without those of a component of the same kind in there. */
+  partsIn(element: HTMLElement, name: string): readonly HTMLElement[];
+  /**
+   * What `read` finds in the elements, which is kept until they change. So a long list is not read again for every key
+   * that is pressed. `read` has to be the same function each time, and may only look at the elements.
+   */
+  read<Key, Result>(read: (host: BehaviorHost, key: Key) => Result, key: Key): Result;
   /** The component of the same kind that this one is nested in. */
   readonly parent: BehaviorHost | null;
+  /** Brings the parts up to date soon, for what the machine does not notice. */
+  refresh(): void;
 }
 
 /** How a value looks to the feature, which only knows plain data, if the machine uses something else, such as an object for a date. */
 export interface Conversion {
-  readonly toMachine?: (plain: any) => unknown;
-  readonly toPlain: (value: any) => unknown;
+  readonly toMachine?: (plain: any, options: ItemProps) => unknown;
+  /** `detail` is what else the machine reports at the same time. */
+  readonly toPlain: (value: any, options: ItemProps, detail: Props) => unknown;
+  /** For a value that the machine holds as the options once wrote it. Called when they change. */
+  readonly rewrite?: (value: any, before: ItemProps, now: ItemProps) => unknown;
+}
+
+/** For a component whose value belongs to a form or that a Field can describe. */
+export interface FormRole {
+  /** What a reset brings back: names of values in the machine, with those that depend on others last. */
+  readonly values: readonly string[];
+  /** Works out a first value that is not simply the one from the start. */
+  readonly firstValue?: (name: string, first: any, service: any) => unknown;
+  /** The parts that are the control for a screen reader. They get the name, the description and the mistake from a Field. */
+  readonly controls: readonly string[];
+  /** The same for buttons, which keep their text as a part of the name. */
+  readonly buttons?: readonly string[];
 }
 
 /** An element that the page adds to a part, such as a day in a calendar. */
@@ -60,4 +86,7 @@ export interface Behavior {
   /** What the page puts into a part. `null` leaves it as it is, for instance while nobody can see it. */
   readonly fill?: Readonly<Record<string, (context: PartContext) => readonly Generated[] | null>>;
   readonly connected?: (host: BehaviorHost) => void;
+  /** Called after each refresh. */
+  readonly refreshed?: (host: BehaviorHost) => void;
+  readonly form?: FormRole;
 }

@@ -1,5 +1,5 @@
 /**
- * Writes harpy and harpy-background into a checkout of js-framework-benchmark:
+ * Writes harpy, harpy-background and harpy-tagged (harpy with tagged-table.tsx) into a checkout of js-framework-benchmark:
  *
  *   bun benchmarks/js-framework-benchmark/build.ts <checkout> [suffix]
  */
@@ -46,3 +46,4 @@ function page(title: string): string {
 
 await write("harpy", "page", false);
 await write("harpy-background", "background", true);
+await write("harpy-tagged", "tagged", false);

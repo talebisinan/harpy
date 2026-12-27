@@ -19,10 +19,10 @@ import {
 import { writeAttribute } from "./attributes.ts";
 import { RowGroups, RowHeights, type GroupRenderer, type GroupSpace } from "./virtual-list.ts";
 import { KeyedList, Row, type RowRenderer } from "./keyed-list.ts";
-import type { Child, ComponentNode, ElementNode, EventHandler, GuardedNode, JsxNode, KeptNode, ListNode, VirtualListNode } from "./nodes.ts";
+import type { Child, ComponentNode, ElementNode, EventHandler, GuardedNode, JsxNode, KeptNode, ListNode, PreparedNode, VirtualListNode } from "./nodes.ts";
 import { isSource, rowsOf } from "./row-source.ts";
 import { nodesIn, type Region, type Span } from "./spans.ts";
-import { assertRenderable, isNothing, HoleValues, Site, type EventHole, type Hole, type LiveChildHole } from "./templates.ts";
+import { assertRenderable, asWritten, isNothing, isPrepared, HoleValues, Site, type EventHole, type Hole, type LiveChildHole, type Plan } from "./templates.ts";
 
 /** Where new nodes go. */
 interface Place {
@@ -147,6 +147,10 @@ class Renderer implements View {
     switch (node.kind) {
       case "element":
         return [this.#renderElement(node, place, site)];
+      case "prepared":
+        // With another prepared element inside, both go into one template, as if neither was prepared.
+        if (node.values.some(isPrepared)) return [this.#renderElement(asWritten(node), place, site)];
+        return [this.#renderPrepared(node, place, site)];
       case "component":
         return this.#renderComponent(node, place, site);
       case "kept":
@@ -192,21 +196,41 @@ class Renderer implements View {
     // Content inside this element needs values of its own while these are in use.
     const values = this.#spareValues.pop() ?? new HoleValues();
     const plan = site.planFor(node, place.namespace, values, this.patches, this.#createTemplateId);
-    const { holes, events, eventPositions } = plan;
-    // With the same id as before, the page finds what it noted down.
-    const block = Memory.current === null ? this.#nextBlock++ : remember("block", () => this.#nextBlock++);
-    this.patches.createCopy(nodeIn(block), plan.template);
-    if (plan.movesSlots) this.patches.keepSlots(nodeIn(block));
+    const { holes, events } = plan;
+    const block = this.#createCopy(plan);
     for (let i = 0; i < holes.length; i++) this.#fill(holes[i]!, block, values.at(i));
     if (events.length > 0) {
       const handlers = new Array<EventHandler>(events.length);
-      for (let i = 0; i < events.length; i++) handlers[i] = values.at(eventPositions[i]!) as EventHandler;
+      for (let i = 0; i < events.length; i++) handlers[i] = values.at(events[i]!.value) as EventHandler;
       Scope.current!.own(new ListeningCopy(this.#listening, block, events, handlers));
     }
     values.clear();
     this.#spareValues.push(values);
     this.patches.insert(place.parent, nodeIn(block), place.before);
     return nodeIn(block);
+  }
+
+  #renderPrepared(node: PreparedNode, place: Place, site: Site): NodeId {
+    const plan = site.planForPrepared(node, place.namespace, this.patches, this.#createTemplateId);
+    const { events, filled } = plan;
+    const { values } = node;
+    const block = this.#createCopy(plan);
+    for (let i = 0; i < filled.length; i++) this.#fill(filled[i]!, block, values[filled[i]!.value]);
+    if (events.length > 0) {
+      const handlers = new Array<EventHandler>(events.length);
+      for (let i = 0; i < events.length; i++) handlers[i] = values[events[i]!.value] as EventHandler;
+      Scope.current!.own(new ListeningCopy(this.#listening, block, events, handlers));
+    }
+    this.patches.insert(place.parent, nodeIn(block), place.before);
+    return nodeIn(block);
+  }
+
+  #createCopy({ template, movesSlots }: Plan): number {
+    // With the same id as before, the page finds what it noted down.
+    const block = Memory.current === null ? this.#nextBlock++ : remember("block", () => this.#nextBlock++);
+    this.patches.createCopy(nodeIn(block), template);
+    if (movesSlots) this.patches.keepSlots(nodeIn(block));
+    return block;
   }
 
   #fill(hole: Hole, block: number, value: unknown): void {
@@ -220,6 +244,8 @@ class Renderer implements View {
         return new LiveAttribute(this, nodeIn(block, hole.slot), hole.name, value as () => unknown).start();
       case "liveChild":
         return new LiveChild(this, value as () => Child, nodeIn(block, hole.slot), hole).start();
+      case "fixed":
+        return writeAttribute(this.patches, nodeIn(block, hole.slot), hole.name, hole.fixed);
       case "nested": {
         const { end, alone, tag, namespace } = hole;
         const before = end === null ? NO_NODE : nodeIn(block, end);
@@ -332,7 +358,8 @@ class Renderer implements View {
   }
 
   remove(spans: readonly Span[]): void {
-    for (const span of spans) {
+    for (let i = 0; i < spans.length; i++) {
+      const span = spans[i]!;
       if (typeof span === "number") this.patches.remove(span);
       else if (span instanceof KeptContent) for (const id of nodesIn(span.spans)) this.patches.park(span.kept, id);
       else this.remove(span.spans);

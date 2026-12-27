@@ -3,7 +3,7 @@ import { readdir, rm } from "node:fs/promises";
 import { basename, dirname, join, parse } from "node:path";
 import { buildForBrowser, serverFilesOf, stylesApart, type BrowserFiles } from "./build.ts";
 import { findFeatureFiles, type FeatureFile } from "./feature-files.ts";
-import { liveExpressions } from "./live-expressions.ts";
+import { liveExpressions, liveExpressionsForCompiling } from "./live-expressions.ts";
 
 const SERVE_APP = join(import.meta.dir, "serve-app.ts");
 const SERVE_BUILT_APP = join(import.meta.dir, "serve-built-app.ts");
@@ -49,7 +49,7 @@ export async function buildForProduction({ entry, outdir, compile = false }: Pro
     // Keeps the order in which modules run. In one file, a feature that awaits at the top can break others.
     splitting: true,
     define: { "process.env.NODE_ENV": '"production"' },
-    plugins: [builtApp.plugin, stylesApart, liveExpressions],
+    plugins: [builtApp.plugin, stylesApart, compile ? liveExpressionsForCompiling : liveExpressions],
   });
   if (!builtApp.isUsed) throw new Error(`${entry} does not call \`serveApp\` from @harpy/bun`);
   if (!compile) await removeOldParts(outdir, new Set(outputs.map(({ path }) => basename(path))));

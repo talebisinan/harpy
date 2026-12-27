@@ -110,6 +110,7 @@ const list = (texts: Texts, separator: string) =>
 const MORE_EXAMPLES: Record<string, readonly string[]> = {
   card: ["card-scroll"],
   dialog: ["alert-dialog", "composition"],
+  field: ["field-controls"],
   layout: ["layout-details"],
   menu: ["context-menu"],
   "number-input": ["number-input-row"],

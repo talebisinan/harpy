@@ -1,7 +1,7 @@
 import "@harpy/ui/page";
 import { mount } from "@harpy/harpy";
 import { Badge, Card, Layout, Nav, Stack, Text } from "@harpy/ui";
-import { groups, type Entry, type PartToStyle } from "harpy:examples";
+import { groups, type Entry, type Option, type PartToStyle } from "harpy:examples";
 import { applyTheme, SchemeSwitch, ThemeEditor } from "./theme.tsx";
 
 /** Text in which `code` is marked as in Markdown. */
@@ -17,7 +17,15 @@ const Part = ({ part: { name, selector, states } }: { part: PartToStyle }) => (
   </tr>
 );
 
-const Component = ({ entry: { id, title, summary, examples, parts } }: { entry: Entry }) => (
+const OptionRow = ({ option: { name, type, meaning, initially } }: { option: Option }) => (
+  <tr>
+    <th><code>{name}</code></th>
+    <td><Marked>{meaning}</Marked>{initially !== "" && <Text size="small" tone="muted"> Default: <code>{initially}</code></Text>}</td>
+    <td><code>{type}</code></td>
+  </tr>
+);
+
+const Component = ({ entry: { id, title, summary, examples, parts, options } }: { entry: Entry }) => (
   <Card as="section" variant="panel" id={id} class="entry">
     <Stack gap="tiny">
       <h3>{title}</h3>
@@ -32,6 +40,17 @@ const Component = ({ entry: { id, title, summary, examples, parts } }: { entry: 
         </details>
       </Stack>
     ))}
+    {options.length > 0 && (
+      <details>
+        <summary>What to set</summary>
+        <div class="parts options" tabindex={0}>
+          <table>
+            <thead><tr><th>Option of {title}.Root</th><th>What it does</th><th>Type</th></tr></thead>
+            <tbody>{options.map(option => <OptionRow option={option} />)}</tbody>
+          </table>
+        </div>
+      </details>
+    )}
     <details>
       <summary>What to style</summary>
       <div class="parts" tabindex={0}>

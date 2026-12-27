@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "bun test packages",
+    "test": "bun test packages benchmarks",
     "test:browser": "bun test test/browser",
     "create": "bun packages/create-harpy/src/main.ts",
     "example": "bun examples/places/serve.ts",

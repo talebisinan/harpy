@@ -157,6 +157,7 @@ export default () => {
 - `placeholder` (`string`): The placeholder text of the combobox's input
 - `positioning` (`PositioningOptions`, default { placement: "bottom-start" }): The positioning options to dynamically position the menu
 - `loading` (`boolean`, default false): Whether options are still on their way. Screen readers hear about it.
+- `formValue` (`"text" | "value"`, default "text", or "value" with multiple): What a form gets: the text of the chosen option, such as "Germany", or its value, such as "de". With multiple, a form gets one entry per choice, and it is the value unless you ask for the text. Where allowCustomValue lets people write something of their own, a form gets what they wrote, with multiple as one more entry.
 - `onValueChange` (`((details: { value: string[]; items: { value: string; label: string; disabled: boolean }[] }) => void)`): Function called when a new item is selected
 - `onInputValueChange` (`((details: { inputValue: string; reason?: InputValueChangeReason }) => void)`): Function called when the input's value changes
 - `onOpenChange` (`((details: { open: boolean; reason?: OpenChangeReason; value: string[] }) => void)`): Function called when the popup is opened

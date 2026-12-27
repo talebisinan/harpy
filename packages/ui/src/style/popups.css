@@ -60,4 +60,21 @@
     & > :is([data-part="close-trigger"], [data-part="action-trigger"]) { grid-area: 1 / 2 / span 2; }
     &[data-tone] { background: var(--tone-soft); & [data-part="title"] { color: var(--tone-text); } }
   }
+
+  @media (forced-colors: active) {
+    /* Without their shadows, what lies above the page needs an edge. */
+    [data-part="content"]:is([data-scope="select"], [data-scope="combobox"], [data-scope="menu"], [data-scope="popover"], [data-scope="hover-card"], [data-scope="tooltip"], [data-scope="date-picker"], [data-scope="color-picker"], [data-scope="dialog"], [data-scope="drawer"]):not([hidden]),
+    [data-scope="listbox"][data-part="content"], [data-scope="toast"][data-part="root"]:not([hidden]) { border: 1px solid CanvasText; }
+    [data-part="arrow"]:is([data-scope="popover"], [data-scope="hover-card"], [data-scope="menu"], [data-scope="tooltip"]) { --arrow-background: CanvasText; }
+    [data-scope="drawer"][data-part="grabber-indicator"] { background: CanvasText; }
+    [data-scope="menu"][data-part="separator"] { background: CanvasText; }
+
+    :is([data-part="item"], [data-part="checkbox-item"], [data-part="radio-item"], [data-part="trigger-item"]):is([data-scope="select"], [data-scope="combobox"], [data-scope="menu"], [data-scope="listbox"]) {
+      /* Where the pointer or the arrow keys are: a frame. What is chosen: a bar at its start. */
+      &[data-highlighted] { outline: 2px solid Highlight; outline-offset: -2px; }
+      &[data-state="checked"]:is([data-scope="select"], [data-scope="combobox"], [data-scope="listbox"]) { border-inline-start: .375rem solid SelectedItem; padding-inline-start: .25rem; }
+      &[data-disabled] { color: GrayText; }
+    }
+    [data-scope="menu"][data-part="trigger-item"][data-state="open"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
 }

@@ -51,7 +51,7 @@ import "@harpy/ui/style.css"; // once, in main.ts or in any file of the app
 - [Dialog](reference/dialog.md): A window over the page. AlertDialog is the same with a role that asks for an answer.
 - [Drawer](reference/drawer.md): A panel that slides in from an edge and can be swiped away.
 - [Editable](reference/editable.md): Text that turns into a field when it is edited.
-- [Field](reference/field.md): Connects a native input, textarea or select with its label, description and error.
+- [Field](reference/field.md): Connects a control with its label, description and error: a native input, textarea or select as Control, or another component such as Select.
 - [FileUpload](reference/file-upload.md): Files that are dropped or picked. Render one Item per file that onFileChange reports, with the id of the file.
 - [HoverCard](reference/hover-card.md): A preview shown while the pointer rests on a link.
 - [Listbox](reference/listbox.md): Options that are always visible, for choosing one or several.

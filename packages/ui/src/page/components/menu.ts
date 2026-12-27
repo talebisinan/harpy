@@ -20,10 +20,13 @@ const optionProps = (type: "checkbox" | "radio") => (context: PartContext): Prop
   });
 };
 
+const itemAround = (_: BehaviorHost, element: HTMLElement): string | undefined =>
+  element.closest<HTMLElement>("[data-part$='item']")?.dataset["part"];
+
 /** Indicators and texts can be inside a plain item or one that can be checked. */
 function optionPart(getter: string) {
-  return ({ api, item, element }: PartContext): Props => {
-    const part = element.closest<HTMLElement>("[data-part$='item']")?.dataset["part"];
+  return ({ api, item, element, host }: PartContext): Props => {
+    const part = host.read(itemAround, element);
     const type = part === "checkbox-item" ? "checkbox" : part === "radio-item" ? "radio" : undefined;
     return api[getter]({ ...item, type });
   };

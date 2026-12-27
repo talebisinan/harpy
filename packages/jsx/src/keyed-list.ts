@@ -59,6 +59,12 @@ export class KeyedList implements Region, Owned {
   /** The node at the end, when it belongs to this list. */
   readonly #ownEnd: readonly Span[];
   #rows: readonly Row[] = [];
+  /**
+   * The last row of a list that is empty now. Without any row left, browsers forget at the next garbage collection
+   * how such objects are laid out, together with the fast code made for them, and the next rows start slowly.
+   * It is disposed, and the lists inside it have let go of their rows.
+   */
+  #lastRow: Row | null = null;
 
   constructor(keyOf: (value: any) => unknown, renderer: RowRenderer, end: NodeId, ownsEnd: boolean) {
     this.#keyOf = keyOf;
@@ -73,6 +79,11 @@ export class KeyedList implements Region, Owned {
 
   dispose(): void {
     for (const row of this.#rows) row.scope.dispose();
+    this.#lastRow = null;
+  }
+
+  forget(): void {
+    this.#rows = [];
   }
 
   update(values: readonly unknown[]): void {
@@ -89,9 +100,16 @@ export class KeyedList implements Region, Owned {
     }
     while (oldEnd > start && end > start && this.#fits(old[oldEnd - 1]!, values[end - 1])) rows[--end] = old[--oldEnd]!;
 
-    if (start < oldEnd || start < end) this.#replaceMiddle(values, rows, start, end, oldEnd);
+    if (start === end) this.#remove(old.slice(start, oldEnd));
+    else this.#replaceMiddle(values, rows, start, end, oldEnd);
     for (let i = 0; i < rows.length; i++) rows[i]!.update(values[i], i);
     this.#rows = rows;
+    if (rows.length > 0) this.#lastRow = null;
+    else if (old.length > 0) {
+      this.#lastRow = old[old.length - 1]!;
+      // Its nodes are removed by now, so nothing asks its lists for their rows any more.
+      this.#lastRow.scope.forget();
+    }
   }
 
   /** Whether `row` is the row for `value`. Usually the value is the very same, and its key need not be computed. */
@@ -113,26 +131,31 @@ export class KeyedList implements Region, Owned {
       origins[i - start] = i;
       settled++;
     }
+    /** Each key is needed more than once, and the app's own code works it out. */
+    const keys = new Array<unknown>(length);
     const left = new Map<unknown, number>();
-    for (let i = start; i < oldEnd; i++) if (origins[i - start] !== i) left.set(old[i]!.key, i);
+    for (let i = start; i < oldEnd; i++) {
+      if (origins[i - start] === i) keys[i - start] = old[i]!.key;
+      else left.set(old[i]!.key, i);
+    }
 
     let created = 0;
     for (let i = start; i < end; i++) {
       if (origins[i - start] === NEW) {
-        const key = this.#keyOf(values[i]);
+        const key = (keys[i - start] = this.#keyOf(values[i]));
         origins[i - start] = left.get(key) ?? NEW;
         // Taken out, so that a second item with this key looks new and is caught below.
         if (!left.delete(key)) created++;
       }
       if (origins[i - start] !== NEW) rows[i] = old[origins[i - start]!]!;
     }
-    if (created > 0) this.#assertUnique(values);
+    if (created > 0) assertUnique(rows, start, keys);
 
-    const removed = Array.from(left.values(), i => old[i]!);
-    if (removed.length > 0) this.#renderer.remove(removed, removed.length === old.length);
+    this.#remove(Array.from(left.values(), i => old[i]!));
+    if (created === length) return this.#add(values, rows, start, keys);
 
     // With most rows settled, moving the others is close enough to the fewest moves possible.
-    const longest = settled * 2 > length || created === length ? null : longestIncreasingPositions(origins);
+    const longest = settled * 2 > length ? null : longestIncreasingPositions(origins);
     const stays = (i: number): boolean =>
       i >= end || (longest === null ? origins[i - start] === i : longest.has(i - start));
 
@@ -146,13 +169,29 @@ export class KeyedList implements Region, Owned {
         before = anchor < rows.length ? firstNode(rows[anchor]!.spans)! : this.#end;
       }
       if (origins[i - start] !== NEW) this.#renderer.move(rows[i]!, before);
-      else this.#renderer.create((rows[i] = new Row(this.#keyOf(values[i]), values[i], i)), before);
+      else this.#renderer.create((rows[i] = new Row(keys[i - start], values[i], i)), before);
     }
   }
 
-  #assertUnique(values: readonly unknown[]): void {
-    if (new Set(values.map(value => this.#keyOf(value))).size !== values.length) {
-      throw new Error("Every item in a For needs a unique key");
+  /** Creates rows next to each other, the first at `start`. They all go before the same node. */
+  #add(values: readonly unknown[], rows: Row[], start: number, keys: readonly unknown[]): void {
+    const end = start + keys.length;
+    let before: NodeId | undefined;
+    for (let i = end; i < rows.length && before === undefined; i++) before = firstNode(rows[i]!.spans);
+    for (let i = start; i < end; i++) {
+      this.#renderer.create((rows[i] = new Row(keys[i - start], values[i], i)), before ?? this.#end);
     }
   }
+
+  #remove(rows: readonly Row[]): void {
+    if (rows.length > 0) this.#renderer.remove(rows, rows.length === this.#rows.length);
+  }
+}
+
+/** Checks `keys`, which begin at `start`, together with those of the rows before and after them. */
+function assertUnique(rows: readonly Row[], start: number, keys: readonly unknown[]): void {
+  const all = new Set(keys);
+  for (let i = 0; i < start; i++) all.add(rows[i]!.key);
+  for (let i = start + keys.length; i < rows.length; i++) all.add(rows[i]!.key);
+  if (all.size !== rows.length) throw new Error("Every item in a For needs a unique key");
 }

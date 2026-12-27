@@ -88,4 +88,62 @@
     &[data-part="branch-content"] { position: relative; }
     &[data-part="branch-indent-guide"] { position: absolute; inset-block: 0; left: calc((var(--depth, 1) - 1) * 1.25rem + 1rem); width: 1px; background: var(--ui-line); }
   }
+
+  @media (forced-colors: active) {
+    [data-scope="tabs"] {
+      &[data-part="list"] { border-bottom: 1px solid CanvasText; &[data-orientation="vertical"] { border-bottom: 0; border-inline-end: 1px solid CanvasText; } }
+      &[data-part="trigger"] {
+        &[data-disabled] { color: GrayText; }
+        [data-part="list"]:not(:has([data-part="indicator"])) > &[data-selected] { border-bottom: 4px solid Highlight; &[data-orientation="vertical"] { border-bottom: 0; border-inline-end: 4px solid Highlight; } }
+      }
+      &[data-part="indicator"] { height: 4px; background: Highlight; &[data-orientation="vertical"] { width: 4px; height: var(--height); } }
+    }
+    [data-scope="accordion"] {
+      &[data-part="item"] { border-color: CanvasText; }
+      &[data-part="item-trigger"][data-disabled] { color: GrayText; }
+    }
+    [data-scope="avatar"][data-part="root"] { border: 1px solid CanvasText; }
+
+    [data-scope="steps"] {
+      &[data-part="trigger"][data-disabled] { color: GrayText; }
+      &[data-part="indicator"] {
+        border: 1px solid CanvasText;
+        &[data-complete] { border: 4px double CanvasText; }
+        &[data-current] { border: 4px solid Highlight; }
+      }
+      &[data-part="separator"] { height: 1px; background: CanvasText; &[data-complete] { height: 4px; background: Highlight; } }
+    }
+    [data-scope="pagination"]:is([data-part="item"]) { &[data-selected] { border: 3px solid Highlight; } &[data-disabled] { color: GrayText; } }
+
+    [data-scope="carousel"][data-part="indicator"] {
+      &::before { border: 1px solid ButtonText; background: Canvas; }
+      &[data-current]::before { width: .875rem; height: .875rem; border-color: Highlight; background: Highlight; }
+    }
+    [data-scope="scroll-area"][data-part="thumb"] { background: CanvasText; }
+    [data-scope="splitter"][data-part="resize-trigger"] {
+      &::before { background: CanvasText; }
+      &:is(:hover, :focus-visible, [data-dragging], [data-focus])::before { background: Highlight; }
+      &[data-orientation="horizontal"]:is(:hover, :focus-visible, [data-dragging], [data-focus])::before { width: 5px; }
+      &[data-orientation="vertical"]:is(:hover, :focus-visible, [data-dragging], [data-focus])::before { height: 5px; }
+      &:focus-visible { outline: 2px solid Highlight; }
+      &[data-disabled]::before { background: GrayText; }
+    }
+
+    [data-scope="navigation-menu"] {
+      &[data-part="content"]:not([hidden]) { border: 1px solid CanvasText; }
+      &:is([data-part="trigger"], [data-part="link"]) {
+        &[data-state="open"] { border: 1px solid ButtonBorder; }
+        &[data-current] { border-bottom: 4px solid Highlight; }
+        &[data-disabled] { color: GrayText; }
+      }
+    }
+
+    [data-scope="tree-view"] {
+      &:is([data-part="branch-control"], [data-part="item"]) {
+        &[data-selected] { border-inline-start: .375rem solid SelectedItem; }
+        &[data-disabled] { color: GrayText; }
+      }
+      &[data-part="branch-indent-guide"] { background: CanvasText; }
+    }
+  }
 }

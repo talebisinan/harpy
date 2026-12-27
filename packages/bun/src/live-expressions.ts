@@ -1,5 +1,6 @@
 import type { BunPlugin } from "bun";
 import { parseSync } from "oxc-parser";
+import { prepareJsx } from "./prepared-jsx.ts";
 import { childrenOf, isNode, type Node } from "./syntax.ts";
 
 /** Their props take live values. Other components may expect a plain one. */
@@ -31,16 +32,31 @@ export function makeCallsLive(path: string, source: string): string {
   return code + source.slice(position);
 }
 
-/** Applies `makeCallsLive` to an app's own code, in a build or for everything that Bun imports from then on. */
-export const liveExpressions: BunPlugin = {
-  name: "harpy-live-expressions",
-  setup(build) {
-    build.onLoad({ filter: APP_CODE }, async ({ path }) => ({
-      contents: makeCallsLive(path, await Bun.file(path).text()),
-      loader: path.endsWith(".tsx") ? "tsx" : "jsx",
-    }));
-  },
-};
+/** What a build does with the JSX of an app. */
+export function compileJsx(path: string, source: string): string {
+  return prepareJsx(path, makeCallsLive(path, source));
+}
+
+/** Applies `compileJsx` to an app's own code, in a build or for everything that Bun imports from then on. */
+export const liveExpressions: BunPlugin = transformsAppCode(compileJsx);
+
+/**
+ * Like `liveExpressions`, for a build that compiles to machine code. That reads the types of the code it is given,
+ * and what `prepareJsx` writes does not fit them.
+ */
+export const liveExpressionsForCompiling: BunPlugin = transformsAppCode(makeCallsLive);
+
+function transformsAppCode(transform: (path: string, source: string) => string): BunPlugin {
+  return {
+    name: "harpy-live-expressions",
+    setup(build) {
+      build.onLoad({ filter: APP_CODE }, async ({ path }) => ({
+        contents: transform(path, await Bun.file(path).text()),
+        loader: path.endsWith(".tsx") ? "tsx" : "jsx",
+      }));
+    },
+  };
+}
 
 function namesFromHarpy({ body }: Node): ReadonlySet<string> {
   const names = new Set<string>();

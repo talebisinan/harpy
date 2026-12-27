@@ -5,7 +5,7 @@
 A function call in JSX stays up to date: `{count() + 1}` changes on the page whenever `count` does. These pages call such a value **live**.
 
 - **Your own components** get a plain value from `item={item()}`. Pass the live value itself, `item={item}`, if it should stay live.
-- `serveApp` compiles this. With your own bundler, add the plugin `liveExpressions` from `@harpy/bun`. Without it, write a function: `{() => count() + 1}`.
+- `serveApp` compiles this. With your own bundler, add the plugin `liveExpressions` from `@harpy/bun`. It also prepares elements, which makes new rows cheaper, and its output does not pass a type check. Without it, write a function: `{() => count() + 1}`.
 
 ## What a feature is
 

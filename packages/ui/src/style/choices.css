@@ -72,4 +72,60 @@
     [data-tone] & { background: var(--tone); }
     &[data-state="indeterminate"] { width: 35%; animation: harpy-pass 1.4s ease-in-out infinite; }
   }
+
+  @media (forced-colors: active) {
+    :is([data-scope="checkbox"][data-part="control"], [data-part="node-checkbox"], [data-scope="radio-group"][data-part="item-control"]) {
+      border: 2px solid ButtonText;
+      &:is([data-state="checked"], [data-state="indeterminate"]) { border-color: Highlight; background: Highlight; color: HighlightText; }
+      &[data-invalid]:not([data-state="checked"]) { border-style: dashed; }
+      &[data-disabled] { border-color: GrayText; }
+      &[data-disabled]:is([data-state="checked"], [data-state="indeterminate"]) { background: GrayText; color: Canvas; }
+      /* The ring would take the color of what is in the box. */
+      &[data-focus-visible] { outline-color: CanvasText; }
+    }
+    [data-part="node-checkbox"]:is([data-state="checked"], [data-state="indeterminate"])::before,
+    [data-scope="checkbox"][data-part="control"] > [data-part="indicator"]:empty::before { background: HighlightText; }
+    [data-scope="checkbox"][data-part="control"][data-disabled] > [data-part="indicator"]:empty::before { background: Canvas; }
+    /* A ring so thick that only a dot is left in the middle */
+    [data-scope="radio-group"][data-part="item-control"][data-state="checked"] { border: 5px solid Highlight; background: Canvas; &[data-disabled] { border-color: GrayText; background: Canvas; } }
+
+    [data-scope="radio-group"][data-part="root"][data-variant="cards"] [data-part="item"] {
+      border: 1px solid ButtonBorder;
+      &[data-state="checked"] { border: 3px solid Highlight; padding: calc(.625rem - 2px) calc(.75rem - 2px); }
+      &[data-disabled] { border-color: GrayText; }
+    }
+    :is([data-scope="checkbox"], [data-scope="switch"], [data-scope="radio-group"])[data-disabled] { color: GrayText; }
+
+    [data-scope="switch"][data-part="control"] {
+      border: 2px solid ButtonText; padding: 1px;
+      &[data-state="checked"] { border-color: Highlight; background: Highlight; }
+      &[data-invalid] { border-style: dashed; }
+      &[data-disabled] { border-color: GrayText; &[data-state="checked"] { background: GrayText; } }
+    }
+    [data-scope="switch"][data-part="thumb"] {
+      background: ButtonText;
+      &[data-state="checked"] { background: HighlightText; }
+      &[data-disabled] { background: GrayText; &[data-state="checked"] { background: Canvas; } }
+    }
+
+    /* Filled and hollow stars, whether they are icons or letters */
+    [data-scope="rating-group"][data-part="item"] {
+      color: Canvas; -webkit-text-stroke: 1px CanvasText;
+      &:focus-visible { outline-color: CanvasText; }
+      &:empty::before { background: CanvasText; }
+      &:empty:not([data-icon]):not([data-highlighted]) { --ui-icon: var(--ui-icon-star); }
+      &[data-highlighted] { color: Highlight; -webkit-text-stroke-color: Highlight; &:empty::before { background: Highlight; } }
+      &[data-disabled] { -webkit-text-stroke-color: GrayText; &:empty::before { background: GrayText; } &[data-highlighted] { color: GrayText; } }
+    }
+
+    [data-scope="slider"] {
+      &[data-part="track"] { border: 1px solid CanvasText; height: 8px; [data-orientation="vertical"] > & { width: 8px; height: auto; } }
+      &[data-part="range"] { background: Highlight; }
+      &[data-part="thumb"] { border: 4px solid ButtonText; background: Canvas; &[data-dragging] { border-color: Highlight; } }
+      &[data-invalid][data-part="track"] { border-style: dashed; }
+      &[data-disabled] { &[data-part="track"], &[data-part="thumb"] { border-color: GrayText; } &[data-part="range"] { background: GrayText; } }
+    }
+    [data-scope="progress"][data-part="track"] { border: 1px solid CanvasText; }
+    [data-scope="progress"][data-part="range"], [data-tone] [data-scope="progress"][data-part="range"] { background: Highlight; }
+  }
 }
