@@ -15,9 +15,9 @@ This sets up a small app with a list of tasks: a feature with its schema, its vi
 Harpy isn't on npm yet. Install its packages from a [release](https://github.com/talebisinan/harpy/releases):
 
 ```sh
-release=https://github.com/talebisinan/harpy/releases/download/v0.1.1
-bun add $release/harpy-harpy-0.1.1.tgz $release/harpy-bun-0.1.1.tgz
-bun add $release/harpy-ui-0.1.1.tgz   # only for the components
+release=https://github.com/talebisinan/harpy/releases/download/v0.1.2
+bun add $release/harpy-harpy-0.1.2.tgz $release/harpy-bun-0.1.2.tgz
+bun add $release/harpy-ui-0.1.2.tgz   # only for the components
 ```
 
 ```jsonc

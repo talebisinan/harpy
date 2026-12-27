@@ -16,7 +16,7 @@ export function serveAgents(
     ({ requestInfo }) => {
       const user = currentUser.getStore() ?? null;
       const host = new AgentHost(features, user, request => askPeople(user, request), report);
-      const mcp = new McpServer({ name: "harpy", version: "0.1.1" });
+      const mcp = new McpServer({ name: "harpy", version: "0.1.2" });
       const send = (feature: string) => (message: NamedMessage) =>
         host.deliver(feature, { kind: "agent", name: nameOf(mcp, requestInfo), user }, [message]);
       for (const feature of features.names) {
