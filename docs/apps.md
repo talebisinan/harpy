@@ -12,22 +12,12 @@ This sets up a small app with a list of tasks: a feature with its schema, its vi
 
 ## Add Harpy to an existing project
 
-Harpy isn't on npm yet, so add it as a Git submodule and let Bun find its packages:
+Harpy isn't on npm yet. Install its packages from a [release](https://github.com/talebisinan/harpy/releases):
 
 ```sh
-git submodule add https://github.com/talebisinan/harpy.git lib/harpy
-```
-
-```jsonc
-// package.json
-{
-  "workspaces": ["lib/harpy/packages/*"],
-  "dependencies": {
-    "@harpy/harpy": "workspace:*",
-    "@harpy/bun": "workspace:*",
-    "@harpy/ui": "workspace:*" // only for the components
-  }
-}
+release=https://github.com/talebisinan/harpy/releases/download/v0.1.1
+bun add $release/harpy-harpy-0.1.1.tgz $release/harpy-bun-0.1.1.tgz
+bun add $release/harpy-ui-0.1.1.tgz   # only for the components
 ```
 
 ```jsonc
@@ -35,7 +25,7 @@ git submodule add https://github.com/talebisinan/harpy.git lib/harpy
 { "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "@harpy/harpy" } }
 ```
 
-Keep the app in a folder of its own, such as `app/`. Harpy takes every feature below the folder that it serves, and `lib/harpy` has some in its examples.
+Keep the app in a folder of its own, such as `app/`. Harpy takes every feature below the folder that it serves.
 
 ## The files of an app
 

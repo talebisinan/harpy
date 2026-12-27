@@ -28,6 +28,15 @@ It takes about half an hour. On a busy computer 6 rounds can fail by chance: if 
 
 After running benchmarks, put the results in [docs/benchmarks.md](docs/benchmarks.md) with the machine, browser and date.
 
+## Release
+
+Set the new version in every `packages/*/package.json`, `README.md`, `docs/apps.md` and `packages/bun/src/agents.ts`, run `bun install`, commit and push. Then:
+
+```sh
+bun scripts/pack.ts /tmp/harpy-release
+gh release create v<version> /tmp/harpy-release/*.tgz
+```
+
 ## Packages
 
 | Package | What it is for |
