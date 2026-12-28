@@ -1,6 +1,6 @@
 {
   "name": "@harpy/harpy",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "description": "A full-stack TypeScript UI framework for Bun, with JSX, reactive state, and features that run in a Web Worker, on the page or on the server.",
   "repository": { "type": "git", "url": "git+https://github.com/talebisinan/harpy.git", "directory": "packages/harpy" },
