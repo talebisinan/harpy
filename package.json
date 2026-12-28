@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "typecheck": "tsc -p .",
-    "test": "bun test packages benchmarks",
+    "test": "bun test packages benchmarks/ site/",
     "test:browser": "bun test test/browser",
     "create": "bun packages/create-harpy/src/main.ts",
     "example": "bun examples/places/serve.ts",
@@ -19,7 +19,8 @@
     "example:routes": "bun examples/routes/serve.ts",
     "example:orders": "bun examples/orders/serve.ts",
     "example:ui": "bun examples/ui/build.ts examples/ui/demo.html",
-    "showcase": "bun packages/ui/showcase/build.ts"
+    "showcase": "bun packages/ui/showcase/build.ts",
+    "site": "bun site/build.ts"
   },
   "devDependencies": {
     "@harpy/bridge": "workspace:*",

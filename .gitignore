@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# What a website build that was stopped leaves
+site/dist.*
 examples/ui/demo.html
 packages/ui/showcase/index.html
 packages/harpy/README.md

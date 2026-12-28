@@ -6,6 +6,7 @@ bun run create ../my-app   # sets up a new app
 bun run example        # one of the examples, see examples/README.md
 bun run typecheck
 bun run test
+bun run site           # builds the website into site/dist, from README.md, docs/ and site/
 bun run test:browser   # needs Google Chrome or a Chromium that HARPY_TEST_CHROME names, and HARPY_TEST_DATABASE for the tests with PostgreSQL
 HARPY_TEST_BROWSER=webkit bun run test:browser   # or firefox, after `bunx playwright-core install firefox webkit`
 HARPY_TEST_PHONE=1 bun run test:browser          # the screen of a phone, with taps instead of clicks
@@ -27,6 +28,12 @@ bun benchmarks/js-framework-benchmark/build.ts node_modules/.cache/harpy-bench/j
 It takes about half an hour. On a busy computer 6 rounds can fail by chance: if the printed interval of the change reaches below the limit, run it again with `--rounds 12`, which continues the file. When it was cut off, the same command continues it; delete `/tmp/harpy-now.json` after changing harpy. The saved results it compares with are in `benchmarks/js-framework-benchmark/results.json`. It was measured with `--iterations 1`, so the command above uses that too. Replace it with the file of a measurement of a harpy you accept, and again after a new computer, kernel or browser. To measure an old and a new harpy in the same session, build the old one with `build.ts <checkout> -before` and add `harpy-before` to `--frameworks`.
 
 After running benchmarks, put the results in [docs/benchmarks.md](docs/benchmarks.md) with the machine, browser and date.
+
+## Website
+
+`bun run site` makes the website in `site/dist`: the start page from `README.md`, a page for every file in `docs/`, and the showcase from `site/showcase.md`, the feature in `site/demo` and the showcase of `@harpy/ui`. A link or an image that leads nowhere stops the build. All addresses are relative, so open it from any server, such as under `/harpy/`.
+
+A push to `main` publishes it on GitHub Pages ([workflow](.github/workflows/site.yml)). In the settings of the repository, the source of Pages has to be "GitHub Actions".
 
 ## Release
 
